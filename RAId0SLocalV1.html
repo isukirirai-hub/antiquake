@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAiDOS // ALL-IN-ONE // #RAICANDISH</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --g:#00ff41;--c:#00f2ff;--r:#ff3e3e;--y:#ffcc00;--p:#cc44ff;
+  --o:#ff8800;--bg:#000;--card:#070707;--border:#181818;
+  --card2:#0a0a0a;
+}
+html,body{background:var(--bg);color:var(--g);font-family:'Share Tech Mono','Courier New',monospace;min-height:100vh;overflow-x:hidden;}
+/* CRT overlay */
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);pointer-events:none;z-index:9998;}
+
+/* ── TOPBAR ── */
+#topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid #1a1a1a;background:#030303;font-size:0.7em;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:100;}
+#topbar .logo{color:var(--c);letter-spacing:3px;font-size:1.05em;}
+#topbar .logo span{color:var(--g);}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;}
+.dg{background:#00ff00;animation:blink 2s infinite;}
+.dy{background:var(--y);animation:blink 1.5s infinite;}
+.dr{background:var(--r);animation:blink 1s infinite;}
+.dp{background:var(--p);animation:blink 1.2s infinite;}
+.do{background:var(--o);animation:blink 0.8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+#utc{color:var(--g);letter-spacing:1px;}
+
+/* ── TAB NAV ── */
+#tabnav{display:flex;gap:0;border-bottom:1px solid #1a1a1a;background:#030303;overflow-x:auto;flex-shrink:0;}
+.tab{padding:7px 16px;font-size:0.65em;letter-spacing:2px;color:#2a2a2a;cursor:pointer;border-right:1px solid #111;border-bottom:2px solid transparent;transition:0.15s;white-space:nowrap;font-family:inherit;}
+.tab:hover{color:#555;background:#080808;}
+.tab.active{color:var(--c);border-bottom-color:var(--c);background:#050505;}
+.tab.t-ai.active{color:var(--p);border-bottom-color:var(--p);}
+.tab.t-quine.active{color:var(--g);border-bottom-color:var(--g);}
+.tab.t-debug.active{color:var(--r);border-bottom-color:var(--r);}
+.tab.t-email.active{color:var(--y);border-bottom-color:var(--y);}
+.tab.t-web.active{color:var(--o);border-bottom-color:var(--o);}
+
+/* ── PANELS ── */
+#panels{flex:1;}
+.pane{display:none;padding:10px;}
+.pane.active{display:grid;}
+
+/* SOLAR+SEISMIC PANE */
+#pane-main{grid-template-columns:1fr 1fr;gap:10px;}
+#pane-solar{grid-template-columns:1fr 1fr;gap:10px;}
+#pane-seismic{grid-template-columns:1fr;gap:10px;}
+#pane-sdo{grid-template-columns:1fr;gap:10px;}
+#pane-xwidgets{grid-template-columns:1fr;gap:10px;}
+#pane-datatree{grid-template-columns:1fr;gap:10px;}
+
+/* data tree specific */
+.tree-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+.node { background: #050505; border: 1px solid #1a1a1a; padding: 12px; }
+.node:hover { border-color: var(--c); }
+.atitle { color: var(--y); border-bottom: 1px dashed #222; padding-bottom: 5px; margin-bottom: 8px; display: flex; justify-content: space-between; font-size: 0.9em; }
+.ctag { font-size: 0.7em; color: #444; background: #111; padding: 1px 5px; }
+.tlist { list-style: none; padding-left: 5px; }
+.tlist li { margin-bottom: 5px; position: relative; padding-left: 12px; font-size: 0.85em; }
+.tlist li::before { content: "├"; position: absolute; left: 0; color: #222; }
+.tlist li:last-child::before { content: "└"; }
+.tlink { color: var(--g); text-decoration: none; font-size: 0.9em; opacity: 0.7; }
+.tlink:hover { opacity: 1; color: var(--c); }
+.tlabel { color: #666; font-size: 0.8em; display: block; }
+
+/* panel cards */
+.card{background:var(--card);border:1px solid var(--border);}
+.card.full{grid-column:1/-1;}
+.ch{padding:6px 12px;border-bottom:1px solid var(--border);font-size:0.65em;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center;color:var(--c);background:#040404;}
+.cb{padding:10px 12px;font-size:0.76em;overflow-y:auto;}
+
+/* clocks */
+.clock-row{display:flex;flex-wrap:wrap;gap:6px;padding:8px;}
+.cc{text-align:center;border:1px solid var(--border);padding:4px 8px;min-width:82px;}
+.cc-city{font-size:0.58em;color:var(--c);letter-spacing:1px;}
+.cc-t{font-size:0.88em;color:var(--g);}
+
+/* solar stats */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.ss{background:rgba(0,242,255,0.02);border:1px solid rgba(0,242,255,0.07);padding:6px 8px;border-radius:2px;}
+.sl{color:#2a2a2a;font-size:0.65em;letter-spacing:1px;text-transform:uppercase;}
+.sv{color:var(--c);font-size:1.1em;margin-top:2px;}
+.sv.ok{color:var(--g);}.sv.warn{color:var(--y);}.sv.alert{color:var(--r);}
+.su{color:#222;font-size:0.62em;}
+.bar-wrap{height:5px;background:#0a0a0a;border-radius:2px;margin-top:4px;overflow:hidden;}
+.bar{height:100%;border-radius:2px;transition:width 1.5s;}
+.kp-track{height:10px;background:#0a0a0a;border-radius:2px;overflow:hidden;margin-top:3px;}
+.kp-fill{height:100%;border-radius:2px;transition:width 1.5s,background 1.5s;}
+.ks{display:flex;justify-content:space-between;font-size:0.55em;color:#222;margin-top:2px;}
+
+/* quakes */
+.qi{border-left:3px solid var(--r);padding:5px 8px;margin-bottom:7px;background:rgba(255,62,62,0.03);animation:si 0.3s ease;}
+@keyframes si{from{opacity:0;transform:translateX(-3px)}to{opacity:1;transform:translateX(0)}}
+.qm{color:var(--r);font-size:1.1em;}.qp{color:#ccc;}.qme{color:#2a2a2a;font-size:0.8em;margin-top:2px;display:flex;gap:10px;}.qt{color:#333;}.qd{color:var(--y);}
+
+/* alerts */
+.ali{border-left:2px solid var(--r);padding:4px 8px;margin-bottom:5px;font-size:0.74em;color:#aa5555;background:rgba(255,62,62,0.02);}
+
+/* correlation */
+.crow{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:0.7em;}
+.clb{width:200px;color:#333;flex-shrink:0;}
+.ctr{flex:1;height:6px;background:#0a0a0a;border-radius:3px;overflow:hidden;}
+.cfi{height:100%;border-radius:3px;transition:width 2s;}
+.cpct{width:36px;text-align:right;color:var(--c);flex-shrink:0;}
+
+/* ── AI PANE ── */
+#pane-ai{grid-template-columns:1fr;gap:10px;}
+#ai-status-bar{font-size:0.63em;padding:5px 12px;border-bottom:1px solid #1a001a;color:#330033;display:flex;align-items:center;gap:8px;background:#06000a;}
+#ai-out{height:340px;overflow-y:auto;padding:10px 14px;font-size:0.76em;line-height:1.8;display:flex;flex-direction:column;gap:5px;}
+#ai-out::-webkit-scrollbar{width:3px;}#ai-out::-webkit-scrollbar-thumb{background:#1a001a;}
+.am-u{color:var(--c);border-left:2px solid var(--c);padding-left:8px;}
+.am-u::before{content:'>>> ';color:#224;}
+.am-a{color:#cc88ff;border-left:2px solid var(--p);padding-left:8px;white-space:pre-wrap;}
+.am-a::before{content:'AI: ';color:#440055;}
+.am-s{color:#2a2a2a;font-size:0.85em;font-style:italic;}
+.am-k{color:#440055;animation:blink 0.7s infinite;}
+#ai-input-row{display:flex;align-items:center;padding:7px 12px;border-top:1px solid #1a001a;gap:7px;background:#05000a;}
+#ai-input{flex:1;background:transparent;border:none;outline:none;color:var(--p);font-family:inherit;font-size:0.8em;caret-color:var(--p);}
+#ai-input::placeholder{color:#1a001a;}
+.psend{background:transparent;border:1px solid #330033;color:#440055;font-family:inherit;font-size:0.62em;padding:2px 9px;cursor:pointer;letter-spacing:1px;}
+.psend:hover{border-color:var(--p);color:var(--p);}
+.cmd-row{display:flex;flex-wrap:wrap;gap:5px;padding:6px 12px;border-top:1px solid #0d000d;background:#04000a;}
+.cmd{background:transparent;border:1px solid #1a001a;color:#2a0033;font-family:inherit;font-size:0.58em;padding:2px 8px;cursor:pointer;letter-spacing:1px;}
+.cmd:hover{border-color:var(--p);color:var(--p);}
+
+/* ── QUINE PANE ── */
+#pane-quine{grid-template-columns:1fr 1fr;gap:10px;}
+#quine-src{height:320px;overflow-y:auto;background:#010a01;border:1px solid #002200;padding:10px;font-size:0.68em;color:#1a4a1a;line-height:1.6;white-space:pre-wrap;word-break:break-all;}
+#quine-src::-webkit-scrollbar{width:3px;}#quine-src::-webkit-scrollbar-thumb{background:#002200;}
+#patch-area{height:320px;overflow-y:auto;background:#01080a;border:1px solid #001a1a;padding:10px;font-size:0.68em;color:#0a3a3a;line-height:1.6;white-space:pre-wrap;word-break:break-all;}
+#fix-desc{width:100%;background:#010a01;border:none;border-top:1px solid #002200;outline:none;color:var(--g);font-family:inherit;font-size:0.72em;padding:7px 12px;min-height:40px;resize:vertical;}
+#fix-desc::placeholder{color:#0d1f0d;}
+.qlog{padding:5px 12px;font-size:0.68em;line-height:1.7;height:80px;overflow-y:auto;background:#010601;}
+.ql-ok{color:var(--g);}.ql-w{color:var(--y);}.ql-e{color:var(--r);}
+
+/* ── DEBUG PANE ── */
+#pane-debug{grid-template-columns:1fr 1fr;gap:10px;}
+#debug-log{height:280px;overflow-y:auto;padding:10px;font-size:0.7em;line-height:1.7;background:#080000;}
+#debug-log::-webkit-scrollbar{width:3px;}#debug-log::-webkit-scrollbar-thumb{background:#220000;}
+.de{border-left:2px solid #333;padding-left:8px;margin-bottom:4px;}
+.de.err{border-color:var(--r);color:#ff6666;}
+.de.warn{border-color:var(--y);color:#cc9900;}
+.de.pass{border-color:var(--g);color:#005500;}
+.de.info{border-color:var(--c);color:#004444;}
+#report-out{height:280px;overflow-y:auto;padding:10px;font-size:0.68em;line-height:1.6;background:#080800;color:#3a3a00;white-space:pre-wrap;}
+#report-out::-webkit-scrollbar{width:3px;}#report-out::-webkit-scrollbar-thumb{background:#222200;}
+.fix-summary{background:#050500;border:1px solid #222200;padding:8px;margin-bottom:6px;font-size:0.75em;}
+.fix-label{color:var(--y);font-size:0.85em;margin-bottom:4px;}
+.fix-text{color:#888800;}
+
+/* ── EMAIL PANE ── */
+#pane-email{grid-template-columns:1fr 1fr;gap:10px;}
+#email-log-box{height:200px;overflow-y:auto;background:#080800;padding:10px;font-size:0.7em;line-height:1.7;color:#3a3a00;}
+#compose-area{width:100%;height:180px;background:#080800;border:none;outline:none;color:var(--y);font-family:inherit;font-size:0.7em;padding:8px;resize:vertical;}
+
+/* ── WEEBLY PANE ── */
+#pane-web{grid-template-columns:1fr 1fr;gap:10px;}
+#embed-preview{height:200px;background:#010808;border:1px solid #001a1a;padding:10px;font-size:0.7em;color:#0a3a3a;overflow-y:auto;white-space:pre-wrap;}
+
+/* ── LOG PANEL (always visible at bottom) ── */
+#syslog{height:90px;overflow-y:auto;font-size:0.68em;line-height:1.8;padding:6px 12px;border-top:1px solid #0d0d0d;background:#020202;}
+#syslog::-webkit-scrollbar{width:3px;}#syslog::-webkit-scrollbar-thumb{background:#111;}
+.ll{border-bottom:1px solid #060606;}
+.ts{color:#151515;margin-right:6px;}
+.lok{color:var(--g);}.lwarn{color:var(--y);}.lerr{color:var(--r);}.linfo{color:var(--c);}
+
+/* ── BUTTONS ── */
+.rbtn{background:transparent;border:1px solid #1a3a1a;color:#2a5a2a;font-family:inherit;font-size:0.62em;padding:2px 8px;cursor:pointer;letter-spacing:1px;}
+.rbtn:hover{border-color:var(--g);color:var(--g);}
+.ybtn{background:transparent;border:1px solid #2a2a00;color:#4a4a00;font-family:inherit;font-size:0.62em;padding:2px 8px;cursor:pointer;letter-spacing:1px;}
+.ybtn:hover{border-color:var(--y);color:var(--y);}
+.rbtn2{background:transparent;border:1px solid #2a0000;color:#4a0000;font-family:inherit;font-size:0.62em;padding:2px 8px;cursor:pointer;}
+.rbtn2:hover{border-color:var(--r);color:var(--r);}
+.obtn{background:transparent;border:1px solid #2a1a00;color:#4a2a00;font-family:inherit;font-size:0.62em;padding:2px 8px;cursor:pointer;}
+.obtn:hover{border-color:var(--o);color:var(--o);}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;padding:7px 12px;border-top:1px solid var(--border);}
+
+/* ── FOOTER ── */
+#footer{text-align:center;font-size:0.55em;color:#111;padding:5px;border-top:1px solid #0a0a0a;}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="logo"><span>#RAi</span>DOS // ALL-IN-ONE v4.1</div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <span><span class="dot dg"></span>USGS</span>
+    <span><span class="dot dy"></span>NOAA</span>
+    <span><span class="dot dr"></span><span id="badge-seismic" style="color:#440000">--</span></span>
+    <span><span class="dot dp"></span><span id="badge-ai" style="color:#440055">AI OFFLINE</span></span>
+    <span><span class="dot do"></span><span id="badge-debug" style="color:#442200">DEBUG IDLE</span></span>
+  </div>
+  <div id="utc">UTC --:--:--</div>
+</div>
+
+<!-- TAB NAV -->
+<div id="tabnav">
+  <div class="tab t-main active" onclick="showTab('main')">□ OVERVIEW</div>
+  <div class="tab t-main" onclick="showTab('solar')">☀ SOLAR</div>
+  <div class="tab t-main" onclick="showTab('sdo')">☀ SDO NASA</div>
+  <div class="tab t-main" onclick="showTab('seismic')">⚠ SEISMIC</div>
+  <div class="tab t-main" onclick="showTab('datatree')">⚲ DATA TREE</div>
+  <div class="tab t-ai" onclick="showTab('ai')">□ AI CLI</div>
+  <div class="tab t-quine" onclick="showTab('quine')">□ QUINE / SELF-EDIT</div>
+  <div class="tab t-debug" onclick="showTab('debug')">□ DEBUG ENGINE</div>
+  <div class="tab t-email" onclick="showTab('email')">□ CHECKPOINTS</div>
+  <div class="tab t-web" onclick="showTab('xwidgets')">□ X-WIDGETS</div>
+  <div class="tab t-web" onclick="showTab('web')">□ WEEBLY BRIDGE</div>
+</div>
+
+<!-- ═══════════════ PANES ═══════════════ -->
+
+<!-- OVERVIEW -->
+<div class="pane active" id="pane-main">
+  <div class="card full">
+    <div class="ch"><span>□ GLOBAL TIME SYNC</span><span style="color:#333;font-size:0.85em;">#RAiDOS</span></div>
+    <div class="clock-row" id="clock-row"></div>
+  </div>
+  <div class="card">
+    <div class="ch"><span>☀ SPACE WEATHER SUMMARY</span><button class="rbtn" onclick="fetchAllSolar()">↺</button></div>
+    <div class="cb">
+      <div class="sg">
+        <div class="ss"><div class="sl">KP</div><div class="sv" id="s-kp">--</div><div class="su">index</div></div>
+        <div class="ss"><div class="sl">WIND</div><div class="sv" id="s-wspd">--</div><div class="su">km/s</div></div>
+        <div class="ss"><div class="sl">Bz</div><div class="sv" id="s-bz">--</div><div class="su">nT</div></div>
+        <div class="ss"><div class="sl">PROTON</div><div class="sv" id="s-prot">--</div><div class="su">pfu</div></div>
+      </div>
+      <div style="margin-top:8px;">
+        <div class="kp-track"><div class="kp-fill" id="kp-fill" style="width:0%;background:var(--g)"></div></div>
+        <div class="ks"><span>0 QUIET</span><span>5 STORM</span><span>9 EXT</span></div>
+      </div>
+      <div id="xray-class" style="margin-top:6px;font-size:0.7em;color:#333">Flare: syncing...</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span>⚠ SEISMIC M6.3+ / 72HR</span><button class="rbtn" onclick="fetchQuakes()">↺</button></div>
+    <div class="cb" id="q-summary">SCANNING...</div>
+  </div>
+  <div class="card full">
+    <div class="ch"><span>⚡ CORRELATION MATRIX</span></div>
+    <div class="cb">
+      <div class="crow"><div class="clb">KP ↔ M6.3+ Rate</div><div class="ctr"><div class="cfi" id="c1" style="width:0%;background:var(--c)"></div></div><div class="cpct" id="c1p">--</div></div>
+      <div class="crow"><div class="clb">Bz South ↔ Depth</div><div class="ctr"><div class="cfi" id="c2" style="width:0%;background:var(--p)"></div></div><div class="cpct" id="c2p">--</div></div>
+      <div class="crow"><div class="clb">Wind Speed ↔ Mag</div><div class="ctr"><div class="cfi" id="c3" style="width:0%;background:var(--y)"></div></div><div class="cpct" id="c3p">--</div></div>
+      <div class="crow"><div class="clb">Proton ↔ Count</div><div class="ctr"><div class="cfi" id="c4" style="width:0%;background:var(--r)"></div></div><div class="cpct" id="c4p">--</div></div>
+      <div class="crow"><div class="clb">Composite Risk</div><div class="ctr"><div class="cfi" id="c5" style="width:0%;background:var(--g)"></div></div><div class="cpct" id="c5p">--</div></div>
+    </div>
+  </div>
+  <div class="card full">
+    <div class="ch"><span>□ QUICK LINKS</span></div>
+    <div class="cb" style="display:flex;gap:10px;flex-wrap:wrap;padding:12px;">
+        <a href="https://www.candish.me/xquakeclock.html" target="_blank" style="color:var(--g);text-decoration:none;border:1px solid #1a3a1a;padding:4px 8px;">XQUAKECLOCK</a>
+        <a href="https://www.candish.me/scout.html" target="_blank" style="color:var(--c);text-decoration:none;border:1px solid #0a3a3a;padding:4px 8px;">SCOUT</a>
+        <a href="https://www.candish.me/sophiar.html" target="_blank" style="color:var(--p);text-decoration:none;border:1px solid #2a002a;padding:4px 8px;">SOPHIAR</a>
+        <a href="https://www.candish.me/xrai-chat.html" target="_blank" style="color:var(--y);text-decoration:none;border:1px solid #2a2a00;padding:4px 8px;">XRAI CHAT</a>
+        <a href="https://www.candish.me/8080.html" target="_blank" style="color:var(--o);text-decoration:none;border:1px solid #2a1a00;padding:4px 8px;">8080</a>
+    </div>
+  </div>
+</div>
+
+<!-- SOLAR -->
+<div class="pane" id="pane-solar">
+  <div class="card full">
+    <div class="ch"><span>☀ FULL SOLAR DATA</span><button class="rbtn" onclick="fetchAllSolar()">↺ SYNC</button></div>
+    <div class="cb">
+      <div class="sg" style="grid-template-columns:repeat(4,1fr);">
+        <div class="ss"><div class="sl">KP INDEX</div><div class="sv" id="s2-kp">--</div><div class="su">Planetary K</div></div>
+        <div class="ss"><div class="sl">WIND SPEED</div><div class="sv" id="s2-wspd">--</div><div class="su">km/s</div></div>
+        <div class="ss"><div class="sl">DENSITY</div><div class="sv" id="s2-dens">--</div><div class="su">p/cm³</div></div>
+        <div class="ss"><div class="sl">TEMPERATURE</div><div class="sv" id="s2-temp">--</div><div class="su">×10⁶ K</div></div>
+        <div class="ss"><div class="sl">IMF Bz</div><div class="sv" id="s2-bz">--</div><div class="su">nT</div></div>
+        <div class="ss"><div class="sl">IMF Bt</div><div class="sv" id="s2-bt">--</div><div class="su">nT</div></div>
+        <div class="ss"><div class="sl">X-RAY FLUX</div><div class="sv" id="s2-xray">--</div><div class="su">W/m²</div></div>
+        <div class="ss"><div class="sl">PROTON FLUX</div><div class="sv" id="s2-prot">--</div><div class="su">pfu</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card full">
+    <div class="ch"><span>□ NOAA SWPC ALERTS</span></div>
+    <div class="cb" id="alerts-full" style="max-height:220px;overflow-y:auto;">Checking...</div>
+  </div>
+  <div class="card">
+    <div class="ch"><span>SDO AIA 171 — CORONA</span></div>
+    <div class="cb" style="padding:0;">
+      <img id="sdo-img" src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_0171.jpg" style="width:100%;display:block;filter:brightness(0.9);">
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span>WSA-ENLIL — CME TRACK</span></div>
+    <div class="cb" style="padding:0;">
+      <img id="enlil-img" src="https://services.swpc.noaa.gov/images/animations/enlil/latest.jpg" style="width:100%;display:block;filter:brightness(0.9);">
+    </div>
+  </div>
+</div>
+
+<!-- SDO NASA -->
+<div class="pane" id="pane-sdo">
+  <div class="card full">
+    <div class="ch"><span>☀ SDO NASA IMAGE GRID</span><button class="rbtn" onclick="refreshImages()">↺ REFRESH</button></div>
+    <div class="cb" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:5px;padding:5px;background:#000;">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0193pfss.jpg" style="width:100%;border:1px solid #111;" title="0193 PFSS">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.jpg" style="width:100%;border:1px solid #111;" title="0304">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/f_094_335_193pfss.jpg" style="width:100%;border:1px solid #111;" title="Composite PFSS">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/f_HMImag_171pfss.jpg" style="width:100%;border:1px solid #111;" title="HMI Mag 171 PFSS">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_HMIBC.jpg" style="width:100%;border:1px solid #111;" title="HMI BC">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_HMIIC.jpg" style="width:100%;border:1px solid #111;" title="HMI IC">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_211193171.jpg" style="width:100%;border:1px solid #111;" title="Composite 211/193/171">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0094pfss.jpg" style="width:100%;border:1px solid #111;" title="0094 PFSS">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0171pfss.jpg" style="width:100%;border:1px solid #111;" title="0171 PFSS">
+      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0131.jpg" style="width:100%;border:1px solid #111;" title="0131">
+    </div>
+  </div>
+</div>
+
+<!-- X-WIDGETS -->
+<div class="pane" id="pane-xwidgets">
+  <div class="card full">
+    <div class="ch"><span>□ METEOAGENT K-INDEX</span></div>
+    <div class="cb" style="padding:0;">
+       <iframe src="https://api.meteoagent.com/widgets/v1/kindex" style="border:0;width:100%;height:500px;"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- SEISMIC -->
+<div class="pane" id="pane-seismic">
+  <div class="card full">
+    <div class="ch">
+      <span>⚠ SEISMIC EVENTS M6.3+ / 72HR &nbsp;<span id="qcount" style="color:var(--r)"></span></span>
+      <button class="rbtn" onclick="fetchQuakes()">↺ SYNC</button>
+    </div>
+    <div class="cb" id="quake-full" style="max-height:460px;overflow-y:auto;">SCANNING...</div>
+  </div>
+</div>
+
+<!-- DATA TREE -->
+<div class="pane" id="pane-datatree">
+  <div class="card full">
+    <div class="ch"><span>⚲ GLOBAL SOLAR DATA TREE</span></div>
+    <div class="cb">
+      <div class="tree-grid">
+        <!-- NOAA -->
+        <div class="node">
+          <div class="atitle">NOAA SWPC <span class="ctag">USA</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">Solar Wind (JSON)</span><a class="tlink" href="https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json" target="_blank">/rtsw_wind_1m.json</a></li>
+            <li><span class="tlabel">K-index (JSON)</span><a class="tlink" href="https://services.swpc.noaa.gov/products/noaa-estimated-planetary-k-index-1-minute.json" target="_blank">/k-index-1-minute.json</a></li>
+            <li><span class="tlabel">X-Ray Flux</span><a class="tlink" href="https://services.swpc.noaa.gov/json/goes/primary/xrays-1-minute.json" target="_blank">/xrays-1-minute.json</a></li>
+            <li><span class="tlabel">ENLIL Prediction</span><a class="tlink" href="https://services.swpc.noaa.gov/products/animations/enlil.json" target="_blank">/animations/enlil.json</a></li>
+          </ul>
+        </div>
+        <!-- SDO -->
+        <div class="node">
+          <div class="atitle">SDO MISSION <span class="ctag">NASA</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">AIA 171 (Gold)</span><a class="tlink" href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_0171.jpg" target="_blank">/latest_4096_0171.jpg</a></li>
+            <li><span class="tlabel">AIA 193 (Bronze)</span><a class="tlink" href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_0193.jpg" target="_blank">/latest_4096_0193.jpg</a></li>
+            <li><span class="tlabel">HMI Magnetogram</span><a class="tlink" href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_HMIB.jpg" target="_blank">/latest_4096_HMIB.jpg</a></li>
+          </ul>
+        </div>
+        <!-- SIDC -->
+        <div class="node">
+          <div class="atitle">SIDC / ROB <span class="ctag">BELGIUM</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">Daily Ursigram</span><a class="tlink" href="https://www.sidc.be/SILSO/ursigrams" target="_blank">sidc.be/ursigrams</a></li>
+            <li><span class="tlabel">Sunspot Number</span><a class="tlink" href="https://www.sidc.be/SILSO/datafiles" target="_blank">sidc.be/datafiles</a></li>
+            <li><span class="tlabel">Presto Alerts</span><a class="tlink" href="https://www.sidc.be/products/presto/" target="_blank">sidc.be/presto/</a></li>
+          </ul>
+        </div>
+        <!-- ESA -->
+        <div class="node">
+          <div class="atitle">ESA SPACE WEATHER <span class="ctag">EU</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">Weather Portal</span><a class="tlink" href="https://swe.ssa.esa.int/" target="_blank">swe.ssa.esa.int</a></li>
+            <li><span class="tlabel">Solar Orbiter (SOAR)</span><a class="tlink" href="http://soar.esac.esa.int/soar/" target="_blank">soar.esac.esa.int</a></li>
+          </ul>
+        </div>
+        <!-- NICT -->
+        <div class="node">
+          <div class="atitle">NICT <span class="ctag">JAPAN</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">Ionosphere Realtime</span><a class="tlink" href="https://wdc.nict.go.jp/Ionosphere/realtime/" target="_blank">nict.go.jp/realtime/</a></li>
+            <li><span class="tlabel">Forecast</span><a class="tlink" href="https://swc.nict.go.jp/en/" target="_blank">swc.nict.go.jp</a></li>
+          </ul>
+        </div>
+        <!-- BOM -->
+        <div class="node">
+          <div class="atitle">BOM ASWFC <span class="ctag">AUSTRALIA</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">HF Propagation</span><a class="tlink" href="https://www.sws.bom.gov.au/HF_Systems/6/5" target="_blank">bom.gov.au/HF_Systems</a></li>
+            <li><span class="tlabel">Radio Flux</span><a class="tlink" href="https://www.sws.bom.gov.au/Solar/2/2" target="_blank">bom.gov.au/Solar</a></li>
+          </ul>
+        </div>
+        <!-- GONG -->
+        <div class="node">
+          <div class="atitle">GONG NETWORK <span class="ctag">GLOBAL</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">H-Alpha Realtime</span><a class="tlink" href="http://halpha.nso.edu/" target="_blank">halpha.nso.edu</a></li>
+            <li><span class="tlabel">Magnetograms</span><a class="tlink" href="https://gong.nso.edu/data/magmap/" target="_blank">gong.nso.edu/magmap</a></li>
+          </ul>
+        </div>
+        <!-- SOHO -->
+        <div class="node">
+          <div class="atitle">SOHO / LASCO <span class="ctag">ESA/NASA</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">LASCO C2</span><a class="tlink" href="https://sohowww.nascom.nasa.gov/data/realtime/c2/1024/latest.jpg" target="_blank">/c2/1024/latest.jpg</a></li>
+            <li><span class="tlabel">LASCO C3</span><a class="tlink" href="https://sohowww.nascom.nasa.gov/data/realtime/c3/1024/latest.jpg" target="_blank">/c3/1024/latest.jpg</a></li>
+          </ul>
+        </div>
+        <!-- INTERMAGNET -->
+        <div class="node">
+          <div class="atitle">INTERMAGNET <span class="ctag">GLOBAL</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">Data Download</span><a class="tlink" href="https://intermagnet.org/data_download.html" target="_blank">intermagnet.org</a></li>
+            <li><span class="tlabel">GIN Node</span><a class="tlink" href="https://imag-data.bgs.ac.uk/GIN_V1/GINForms2" target="_blank">imag-data.bgs.ac.uk</a></li>
+          </ul>
+        </div>
+        <!-- Radio Flux -->
+        <div class="node">
+          <div class="atitle">SOLAR RADIO FLUX <span class="ctag">GLOBAL</span></div>
+          <ul class="tlist">
+            <li><span class="tlabel">Penticton 10.7cm</span><a class="tlink" href="https://lasp.colorado.edu/lisird/data/penticton_radio_flux/" target="_blank">lasp.colorado.edu</a></li>
+            <li><span class="tlabel">DRAO Monitoring</span><a class="tlink" href="https://nrc.canada.ca/en/research-development/research-collaboration/research-centres/herzberg-astronomy-astrophysics-research-centre/research-facilities/dominion-radio-astrophysical-observatory" target="_blank">nrc.canada.ca (DRAO)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI CLI -->
+<div class="pane" id="pane-ai">
+  <div class="card full" style="border-color:#1a001a;background:#050008;">
+    <div class="ch" style="color:var(--p);background:#08000d;border-color:#1a001a;">
+      <span>□ RAiAI // LOCAL GGUF — <span id="ai-model" style="color:#440055">ai.gguf</span></span>
+      <div style="display:flex;gap:5px;">
+        <button class="rbtn" style="border-color:#220022;color:#330033;" onclick="checkAI()">↺ PING</button>
+        <button class="rbtn" style="border-color:#220022;color:#330033;" onclick="injectCtx()">⬆ CTX</button>
+      </div>
+    </div>
+    <div id="ai-status-bar"><span id="ai-st">Checking llama-server :8081...</span></div>
+    <div id="ai-out"></div>
+    <div class="cmd-row">
+      <button class="cmd" onclick="ai('/correlate')">/correlate</button>
+      <button class="cmd" onclick="ai('/quine')">/quine</button>
+      <button class="cmd" onclick="ai('/debug')">/debug</button>
+      <button class="cmd" onclick="ai('/fix ')">/fix &lt;desc&gt;</button>
+      <button class="cmd" onclick="ai('/report')">/report</button>
+      <button class="cmd" onclick="ai('/solar')">/solar</button>
+      <button class="cmd" onclick="ai('/quake')">/quake</button>
+      <button class="cmd" onclick="ai('/clear')">/clear</button>
+      <button class="cmd" onclick="ai('/status')">/status</button>
+    </div>
+    <div id="ai-input-row">
+      <span style="color:#440055;font-size:0.78em;flex-shrink:0;">RAi:~$</span>
+      <input type="text" id="ai-input" placeholder="Query AI... /fix <describe bug>  /debug  /report  /correlate">
+      <button class="psend" onclick="sendAI()">SEND</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUINE -->
+<div class="pane" id="pane-quine">
+  <div class="card" style="border-color:#002200;background:#010601;">
+    <div class="ch" style="color:var(--g);background:#010a01;border-color:#002200;">
+      <span>□ LIVE SOURCE READER</span>
+      <button class="rbtn" onclick="quineRead()">READ SELF</button>
+    </div>
+    <pre id="quine-src">[ Click READ SELF to capture current source ]</pre>
+    <div class="btnrow" style="border-color:#002200;background:#010a01;">
+      <button class="rbtn" onclick="quineRead()">□ READ</button>
+      <button class="rbtn" onclick="quineSave()">□ SAVE v++</button>
+      <button class="rbtn" onclick="quineToAI()">→ SEND TO AI</button>
+    </div>
+  </div>
+  <div class="card" style="border-color:#001a1a;background:#010808;">
+    <div class="ch" style="color:var(--c);background:#010d0d;border-color:#001a1a;">
+      <span>⚙ PATCH WORKSPACE</span>
+      <button class="rbtn" style="border-color:#002222;color:#003333;" onclick="applyPatch()">APPLY PATCH</button>
+    </div>
+    <pre id="patch-area">[ AI-generated patches appear here ]</pre>
+    <div class="qlog" id="quine-log"></div>
+    <textarea id="fix-desc" rows="2" placeholder="Describe what needs fixing → click SEND TO AI in source reader, or type /fix <desc> in AI tab"></textarea>
+    <div class="btnrow" style="border-color:#001a1a;background:#010d0d;">
+      <button class="rbtn" style="border-color:#002222;color:#003333;" onclick="sendFixToAI()">□ SEND FIX REQUEST</button>
+      <button class="rbtn" style="border-color:#002222;color:#003333;" onclick="copyPatch()">□ COPY PATCH</button>
+      <button class="rbtn" style="border-color:#002222;color:#003333;" onclick="exportToExternal()">□ EXPORT FOR AI</button>
+    </div>
+  </div>
+</div>
+
+<!-- DEBUG ENGINE -->
+<div class="pane" id="pane-debug">
+  <div class="card" style="border-color:#220000;background:#060000;">
+    <div class="ch" style="color:var(--r);background:#0a0000;border-color:#220000;">
+      <span>□ LIVE DEBUG LOG</span>
+      <div style="display:flex;gap:5px;">
+        <button class="rbtn2" onclick="runDebug()">▶ RUN FULL SCAN</button>
+        <button class="rbtn2" onclick="clearDebug()">✕ CLEAR</button>
+      </div>
+    </div>
+    <div id="debug-log">[ Click RUN FULL SCAN to diagnose all systems ]</div>
+    <div class="btnrow" style="border-color:#220000;background:#0a0000;">
+      <button class="rbtn2" onclick="debugApis()">TEST APIS</button>
+      <button class="rbtn2" onclick="debugAI()">TEST AI</button>
+      <button class="rbtn2" onclick="debugSelf()">SCAN SELF</button>
+      <button class="rbtn2" onclick="sendDebugToAI()">→ SEND TO AI</button>
+    </div>
+  </div>
+  <div class="card" style="border-color:#1a1a00;background:#060600;">
+    <div class="ch" style="color:var(--y);background:#0a0a00;border-color:#1a1a00;">
+      <span>□ BUG REPORT // EXPORT</span>
+      <div style="display:flex;gap:5px;">
+        <button class="ybtn" onclick="generateReport()">⚡ GENERATE</button>
+        <button class="ybtn" onclick="copyReport()">□ COPY</button>
+        <button class="ybtn" onclick="exportReport()">□ EXPORT</button>
+      </div>
+    </div>
+    <div id="report-out">[ Click GENERATE to build a full bug report you can paste into any AI ]</div>
+    <div class="btnrow" style="border-color:#1a1a00;background:#0a0a00;">
+      <button class="ybtn" onclick="openClaude()">→ OPEN CLAUDE.AI</button>
+      <button class="ybtn" onclick="openChatGPT()">→ OPEN CHATGPT</button>
+      <button class="ybtn" onclick="mailReport()">□ EMAIL REPORT</button>
+    </div>
+  </div>
+</div>
+
+<!-- EMAIL CHECKPOINTS -->
+<div class="pane" id="pane-email">
+  <div class="card" style="border-color:#1a1a00;background:#060600;">
+    <div class="ch" style="color:var(--y);background:#0a0a00;border-color:#1a1a00;">
+      <span>□ CHECKPOINT LOG → isukirirai@gmail.com</span>
+    </div>
+    <div id="email-log-box">
+      Sent: <span id="email-count" style="color:var(--y)">0</span> &nbsp;|&nbsp;
+      Last: <span id="email-last" style="color:#333">never</span><br>
+      <span style="color:#222">Auto-triggers: M7.5+ | KP≥7 | AI patch | 6hr uptime | manual</span>
+    </div>
+    <div class="btnrow" style="border-color:#1a1a00;background:#0a0a00;">
+      <button class="ybtn" onclick="sendCP('manual')">□ MANUAL</button>
+      <button class="ybtn" onclick="sendCP('status')">□ STATUS</button>
+      <button class="ybtn" onclick="sendCP('debug_report')">□ DEBUG SNAP</button>
+      <button class="ybtn" onclick="sendCP('quine_snap')">□ QUINE SNAP</button>
+    </div>
+  </div>
+  <div class="card" style="border-color:#1a1a00;background:#060600;">
+    <div class="ch" style="color:var(--y);background:#0a0a00;border-color:#1a1a00;">
+      <span>✏ COMPOSE CHECKPOINT</span>
+    </div>
+    <div style="padding:6px 12px;font-size:0.68em;color:#444;">
+      <div>GMAIL APP PASSWORD: <span style="color:#333">set env: RAI_GMAIL_PASS or configure rai_email.py</span></div>
+      <div>EMAIL BRIDGE: <span id="email-bridge-st" style="color:#440000">checking :8082...</span></div>
+    </div>
+    <textarea id="compose-area" placeholder="Custom checkpoint message...&#10;Auto-populated on export."></textarea>
+    <div class="btnrow" style="border-color:#1a1a00;background:#0a0a00;">
+      <button class="ybtn" onclick="sendCustomCP()">□ SEND COMPOSE</button>
+      <button class="ybtn" onclick="document.getElementById('compose-area').value=buildStatusReport()">⚡ AUTO-FILL STATUS</button>
+    </div>
+  </div>
+</div>
+
+<!-- WEEBLY BRIDGE -->
+<div class="pane" id="pane-web">
+  <div class="card" style="border-color:#001a1a;background:#010808;">
+    <div class="ch" style="color:var(--c);background:#010d0d;border-color:#001a1a;">
+      <span>□ LOCALTUNNEL BRIDGE</span>
+    </div>
+    <div style="padding:8px 12px;font-size:0.7em;color:#0a3a3a;line-height:1.8;">
+      <div>1. Run: <span style="color:var(--g)">bash rai_launch.sh</span> — starts :8080/:8081/:8082</div>
+      <div>2. New terminal: <span style="color:var(--g)">npx lt --port 8080</span></div>
+      <div>3. Copy <span style="color:var(--c)">https://xxxx.loca.lt</span> URL → paste below</div>
+      <div>4. Click EMBED → copy iframe → paste into Weebly HTML element</div>
+    </div>
+    <div class="btnrow" style="border-color:#001a1a;background:#010d0d;">
+      <input id="tunnel-in" type="text" placeholder="https://xxxx.loca.lt" style="background:transparent;border:1px solid #001a1a;color:var(--c);font-family:inherit;font-size:0.7em;padding:3px 8px;outline:none;flex:1;">
+      <button class="rbtn" style="color:#0a5a5a;border-color:#0a3a3a;" onclick="setBridge()">SET</button>
+      <button class="rbtn" style="color:#0a5a5a;border-color:#0a3a3a;" onclick="testBridge()">TEST</button>
+    </div>
+  </div>
+  <div class="card" style="border-color:#001a1a;background:#010808;">
+    <div class="ch" style="color:var(--c);background:#010d0d;border-color:#001a1a;">
+      <span>□ EMBED CODE</span>
+      <button class="rbtn" style="color:#0a5a5a;border-color:#0a3a3a;" onclick="genEmbed()">⚡ GENERATE</button>
+    </div>
+    <pre id="embed-preview">[ Set tunnel URL and click GENERATE ]</pre>
+    <div class="btnrow" style="border-color:#001a1a;background:#010d0d;">
+      <button class="rbtn" style="color:#0a5a5a;border-color:#0a3a3a;" onclick="copyEmbed()">□ COPY IFRAME</button>
+      <button class="rbtn" style="color:#0a5a5a;border-color:#0a3a3a;" onclick="copyFullEmbed()">□ COPY FULL PAGE</button>
+    </div>
+  </div>
+  <div class="card full" style="border-color:#001a1a;background:#010808;">
+    <div class="ch" style="color:var(--c);background:#010d0d;border-color:#001a1a;"><span>□ DIRECT LINKS</span></div>
+    <div style="padding:10px 12px;font-size:0.7em;line-height:2;color:#0a3a3a;">
+      Local Dashboard: <a href="http://localhost:8080/SOLARMAX/RASDO_LOCAL_CORE_v33.html" target="_blank" style="color:var(--g)">http://localhost:8080/SOLARMAX/RASDO_LOCAL_CORE_v33.html</a><br>
+      All-In-One: <a href="http://localhost:8080/DESK/RAiDOS_ALL.html" target="_blank" style="color:var(--g)">http://localhost:8080/DESK/RAiDOS_ALL.html</a><br>
+      AI Health: <a href="http://localhost:8081/health" target="_blank" style="color:var(--p)">http://localhost:8081/health</a><br>
+      Email Bridge: <a href="http://localhost:8082/health" target="_blank" style="color:var(--y)">http://localhost:8082/health</a><br>
+      Tunnel: <a id="tunnel-link" href="#" target="_blank" style="color:var(--c)">not set</a>
+    </div>
+  </div>
+</div>
+
+<!-- SYSTEM LOG (always at bottom) -->
+<div style="border-top:1px solid #0d0d0d;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 12px;background:#020202;font-size:0.58em;color:#1a1a1a;">
+    <span>□ SYSTEM LOG</span>
+    <button class="rbtn" style="font-size:0.9em;" onclick="document.getElementById('syslog').innerHTML=''">CLR</button>
+  </div>
+  <div id="syslog"></div>
+</div>
+
+<div style="background:#050505;border-top:1px solid #111;padding:15px;margin-top:20px;">
+  <div style="font-size:0.7em;color:var(--c);margin-bottom:8px;letter-spacing:2px;">□ RAiDOS LOCAL INDEX</div>
+  <ul id="local-index" style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:15px;font-size:0.65em;">
+  </ul>
+  <div id="index-status" style="font-size:0.55em;color:#333;margin-top:8px;">Initializing scan...</div>
+</div>
+
+<div id="footer">
+  <a href="PROJECTS.md" target="_blank" style="color:#222;text-decoration:none;margin-right:10px;">[PROJECTS MAP]</a>
+  <a href="/dev-projects/" target="_blank" style="color:#222;text-decoration:none;margin-right:10px;">[DEV PROJECTS]</a>
+  <a href="/" target="_blank" style="color:#222;text-decoration:none;margin-right:10px;">[DIR LISTING]</a>
+  <a href="RAIDOS.html" target="_blank" style="color:#222;text-decoration:none;">[ORIGINAL]</a>
+  <br>
+  #RAICANDISH #RYCANDISH #RYANCANDISH // RAiDOS ALL-IN-ONE v4.1 // CANDISH.ME © 2026
+</div>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script>
+'use strict';
+
+function refreshIndex() {
+    const list = document.getElementById('local-index');
+    const status = document.getElementById('index-status');
+    if(!list || !status) return;
+    const nodes = [
+        {n:'LOCAL CORE', u:'RAId0SLocalV1.html'},
+        {n:'ORIGINAL', u:'RAIDOS.html'},
+        {n:'PROJECTS MAP', u:'PROJECTS.md'},
+        {n:'DEV ASSETS', u:'/dev-projects/'},
+        {n:'CANDISH.ME', u:'https://www.candish.me'}
+    ];
+    list.innerHTML = nodes.map(n=>`<li><a href="${n.u}" target="_blank" style="color:var(--g);text-decoration:none;"><span>□</span> ${n.n}</a></li>`).join('');
+    status.innerText = `Last Index Sync: ${new Date().toLocaleTimeString()} | ${nodes.length} nodes active`;
+}
+// ═══════════════════════════════════════════════
+// RAiDOS ALL-IN-ONE v4.1
+// #RAICANDISH #RYCANDISH #RYANCANDISH
+// RAi Isukiri Candish | candish.me
+// ═══════════════════════════════════════════════
+
+const AI_URL='http://localhost:8081';
+const EMAIL_URL='http://localhost:8082';
+let aiOnline=false, archive=[], isThinking=false;
+let quineSource='', lastPatch='', debugErrors=[];
+let emailCount=parseInt(localStorage.getItem('rai_ec')||'0');
+let sessionStart=Date.now(), quakesBig=0;
+let bridgeUrl=localStorage.getItem('rai_bridge')||'';
+
+// ── TABS ──
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  const tabEl=document.querySelector(`.tab[onclick*="${id}"]`);
+  if(tabEl)tabEl.classList.add('active');
+  const pane=document.getElementById('pane-'+id);
+  if(pane)pane.classList.add('active');
+}
+
+// ── CLOCKS ──
+const TZ=[{c:'UTC',z:'UTC'},{c:'NZT',z:'Pacific/Auckland'},{c:'TONGA',z:'Pacific/Tongatapu'},{c:'TOKYO',z:'Asia/Tokyo'},{c:'TAIPEI',z:'Asia/Taipei'},{c:'MANILA',z:'Asia/Manila'},{c:'NEPAL',z:'Asia/Kathmandu'},{c:'LONDON',z:'Europe/London'},{c:'MOSCOW',z:'Europe/Moscow'},{c:'CAIRO',z:'Africa/Cairo'},{c:'NYC',z:'America/New_York'},{c:'LA',z:'America/Los_Angeles'}];
+function initClocks(){document.getElementById('clock-row').innerHTML=TZ.map(t=>`<div class="cc"><div class="cc-city">${t.c}</div><div class="cc-t" id="cc${t.c}">--:--:--</div></div>`).join('');}
+function tickClocks(){const n=new Date();document.getElementById('utc').textContent='UTC '+n.toUTCString().slice(17,25);TZ.forEach(t=>{const el=document.getElementById('cc'+t.c);if(el)el.textContent=n.toLocaleTimeString('en-GB',{timeZone:t.z,hour12:false});});}
+
+// ── LOG ──
+function log(msg,t='ok'){const s=document.getElementById('syslog');const ts=new Date().toLocaleTimeString('en-GB',{hour12:false});const cls={ok:'lok',warn:'lwarn',err:'lerr',info:'linfo'}[t]||'lok';s.innerHTML=`<div class="ll ${cls}"><span class="ts">${ts}</span>${msg}</div>`+s.innerHTML;}
+
+// ── QUAKES ──
+async function fetchQuakes(){
+  try{
+    const since=new Date(Date.now()-72*3600*1000).toISOString();
+    const r=await fetch(`http://localhost:8080/api/usgs/fdsnws/event/1/query?format=geojson&minmagnitude=6.3&starttime=${since}&orderby=time`);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    archive=d.features.map(f=>({mag:f.properties.mag.toFixed(1),place:f.properties.place,time:f.properties.time,depth:f.geometry.coordinates[2].toFixed(0),t:new Date(f.properties.time).toUTCString().slice(0,25)}));
+    const html=archive.length?archive.map(q=>`<div class="qi"><div><span class="qm">M${q.mag}</span> <span class="qp">${q.place}</span></div><div class="qme"><span class="qt">${q.t}</span><span class="qd">↓${q.depth}km</span></div></div>`).join(''):'<div style="color:#222;padding:8px;">No M6.3+ in 72hr</div>';
+    ['quake-full','q-summary'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
+    document.getElementById('qcount').textContent=archive.length?`[${archive.length}]`:'';
+    const b=document.getElementById('badge-seismic');b.textContent=archive.length?`${archive.length} M6.3+`:'QUIET';b.style.color=archive.length>3?'var(--r)':archive.length?'var(--y)':'#444400';
+    const big=archive.filter(q=>parseFloat(q.mag)>=7.5);
+    if(big.length>quakesBig){quakesBig=big.length;log(`M7.5+ DETECTED: ${big[0].place}`,'warn');sendCP('M7.5_event',big[0]);}
+    log(`Quakes: ${archive.length} M6.3+ (72hr)`,'ok');
+    updateCorr();
+  }catch(e){log('USGS error: '+e.message,'err');debugErrors.push({type:'api',source:'USGS',error:e.message,time:new Date().toISOString()});}
+}
+
+// ── SOLAR ──
+async function fetchAllSolar(){await fetchPlasma();await fetchMag();await fetchKp();await fetchXray();await fetchProton();await fetchAlerts();updateCorr();}
+
+function sv(id,val,w,a){
+  const ids=[id,id.replace('s-','s2-')];
+  ids.forEach(i=>{const el=document.getElementById(i);if(!el)return;el.textContent=val;const n=parseFloat(val);el.className='sv';if(!isNaN(n)){if(i.includes('bz'))el.classList.add(n<a?'alert':n<w?'warn':'ok');else el.classList.add(n>a?'alert':n>w?'warn':'ok');}});
+}
+
+async function fetchPlasma(){try{const r=await fetch('http://localhost:8080/api/noaa/json/rtsw/rtsw_wind_1m.json');const d=await r.json();const l=d.filter(x=>x.speed&&x.density&&x.temperature).slice(-1)[0];if(!l)return;sv('s-wspd',parseFloat(l.speed).toFixed(0),700,900);sv('s-dens',parseFloat(l.density).toFixed(1),15,30);sv('s-temp',(parseFloat(l.temperature)/1e6).toFixed(2),1,3);log(`Wind: ${parseFloat(l.speed).toFixed(0)}km/s`,'info');}catch(e){log('Plasma fail: '+e.message,'err');debugErrors.push({type:'api',source:'NOAA/plasma',error:e.message,time:new Date().toISOString()});}}
+async function fetchMag(){try{const r=await fetch('http://localhost:8080/api/noaa/json/rtsw/rtsw_mag_1m.json');const d=await r.json();const l=d.filter(x=>x.bz_gsm!==null).slice(-1)[0];if(!l)return;sv('s-bz',parseFloat(l.bz_gsm).toFixed(1),-5,-15);['s-bt','s2-bt'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=parseFloat(l.bt).toFixed(1);});}catch(e){debugErrors.push({type:'api',source:'NOAA/mag',error:e.message,time:new Date().toISOString()});}}
+async function fetchKp(){try{const r=await fetch('http://localhost:8080/api/noaa/products/noaa-estimated-planetary-k-index-1-minute.json');const d=await r.json();const kp=parseFloat(d.slice(-1)[0][1]).toFixed(1);sv('s-kp',kp,5,7);const f=document.getElementById('kp-fill');if(f){f.style.width=Math.min(100,(kp/9)*100)+'%';f.style.background=kp<4?'var(--g)':kp<7?'var(--y)':'var(--r)';}if(parseFloat(kp)>=7){log(`KP=${kp} STORM`,'warn');sendCP('kp_storm',{kp});}}catch(e){debugErrors.push({type:'api',source:'NOAA/kp',error:e.message,time:new Date().toISOString()});}}
+async function fetchXray(){try{const r=await fetch('http://localhost:8080/api/noaa/json/goes/primary/xrays-1-minute.json');const d=await r.json();const l=d.filter(x=>x.flux).slice(-1)[0];if(!l)return;const flux=parseFloat(l.flux);sv('s-xray',flux.toExponential(2),1e-5,1e-4);const cls=flux>=1e-4?'X':flux>=1e-5?'M':flux>=1e-6?'C':flux>=1e-7?'B':'A';const xc=document.getElementById('xray-class');if(xc){xc.textContent=`Flare: ${cls} (${flux.toExponential(2)} W/m²)`;xc.style.color=flux>=1e-5?'var(--r)':flux>=1e-6?'var(--y)':'#333';}}catch(e){debugErrors.push({type:'api',source:'NOAA/xray',error:e.message,time:new Date().toISOString()});}}
+async function fetchProton(){try{const r=await fetch('http://localhost:8080/api/noaa/json/goes/primary/integral-protons-1-minute.json');const d=await r.json();const l=d.filter(x=>x.energy&&x.energy.includes('10')&&x.flux).slice(-1)[0];if(!l)return;sv('s-prot',parseFloat(l.flux).toFixed(2),10,100);}catch(e){debugErrors.push({type:'api',source:'NOAA/proton',error:e.message,time:new Date().toISOString()});}}
+async function fetchAlerts(){try{const r=await fetch('http://localhost:8080/api/noaa/json/notifications.json');const d=await r.json();const box=document.getElementById('alerts-full');if(!box)return;if(!d.length){box.innerHTML='<div style="color:#222">No active alerts</div>';return;}box.innerHTML=d.slice(0,8).map(a=>`<div class="ali"><div style="color:var(--y);font-size:0.8em;">${a.product_id}</div><div>${(a.message_body||'').slice(0,200).replace(/\n/g,' ')}...</div></div>`).join('');}catch(e){}}
+
+function updateCorr(){
+  const kp=parseFloat(document.getElementById('s-kp').textContent)||0;
+  const bz=parseFloat(document.getElementById('s-bz').textContent)||0;
+  const ws=parseFloat(document.getElementById('s-wspd').textContent)||400;
+  const prot=parseFloat(document.getElementById('s-prot').textContent)||0;
+  const qCnt=archive.length;
+  const avgDep=archive.reduce((a,q)=>a+parseFloat(q.depth),0)/(archive.length||1);
+  const vals=[Math.min(100,kp*11+qCnt*4),Math.min(100,bz<0?Math.abs(bz)*5+(avgDep/200)*20:3),Math.min(100,(ws/800)*100),Math.min(100,prot>0?Math.log10(prot+1)*50+qCnt*5:qCnt*6)];
+  const cols=['var(--c)','var(--p)','var(--y)','var(--r)'];
+  vals.forEach((v,i)=>{const f=document.getElementById('c'+(i+1));if(f){f.style.width=v.toFixed(0)+'%';f.style.background=cols[i];}const p=document.getElementById('c'+(i+1)+'p');if(p)p.textContent=v.toFixed(0)+'%';});
+  const c5=Math.min(100,vals.reduce((a,v)=>a+v,0)/4);
+  const f5=document.getElementById('c5');if(f5){f5.style.width=c5.toFixed(0)+'%';f5.style.background='var(--g)';}
+  const p5=document.getElementById('c5p');if(p5)p5.textContent=c5.toFixed(0)+'%';
+}
+
+// ════════════════════════════════════
+// AI ENGINE
+// ════════════════════════════════════
+function liveCtx(){return `You are RAiAI, the local AI in RAiDOS (Rai Candish, #RAICANDISH). Be concise.\nLIVE [${new Date().toUTCString()}]: KP:${document.getElementById('s-kp').textContent} Wind:${document.getElementById('s-wspd').textContent}km/s Bz:${document.getElementById('s-bz').textContent}nT Proton:${document.getElementById('s-prot').textContent}pfu M6.3+(72hr):${archive.length}\n${archive.slice(-3).map(q=>`M${q.mag} ${q.place} d${q.depth}km`).join(', ')}\nQuery:`;}
+function quineCtx(){return `You are RAiAI with quine/self-edit capability. Read your own HTML source and output ONLY patched code blocks prefixed with // RAiPATCH: <description>. Do not explain. Source (first 4000 chars):\n${quineSource.slice(0,4000)}\nPatch request:`;}
+
+function aiPrint(msg,t='sys'){const o=document.getElementById('ai-out'),d=document.createElement('div');d.className='am-'+t;d.textContent=msg;o.appendChild(d);o.scrollTop=o.scrollHeight;return d;}
+
+async function checkAI(){
+  const st=document.getElementById('ai-st'),b=document.getElementById('badge-ai');
+  st.textContent='Pinging :8081...';
+  try{
+    const r=await fetch(`${AI_URL}/health`,{signal:AbortSignal.timeout(3000)});
+    if(r.ok){
+      aiOnline=true;st.textContent='✓ llama-server ONLINE';b.textContent='AI ONLINE';b.style.color='var(--p)';
+      log('RAiAI: online :8081','ok');aiPrint('AI ready. /fix <bug> | /debug | /report | /correlate | /quine | /clear','s');
+    }
+  }catch(e){
+    aiOnline=false;st.textContent='✗ offline — bash rai_launch.sh';b.textContent='AI OFFLINE';b.style.color='#440055';
+    log('RAiAI: offline','err');
+    debugErrors.push({type:'service',source:'llama-server',error:'Connection refused :8081',time:new Date().toISOString()});
+  }
+}
+
+function ai(cmd){document.getElementById('ai-input').value=cmd;sendAI();}
+
+async function correlateAI() {
+  if(!aiOnline) { aiPrint('AI OFFLINE', 's'); return; }
+  aiPrint('Running structured correlation analysis...', 's');
+  
+  // Gather Data
+  const data = `KP:${document.getElementById('s-kp').textContent} Wind:${document.getElementById('s-wspd').textContent}km/s Bz:${document.getElementById('s-bz').textContent}nT Proton:${document.getElementById('s-prot').textContent}pfu M6.3+(72hr):${archive.length}\n${archive.slice(-3).map(q=>`M${q.mag} ${q.place} d${q.depth}km`).join(', ')}`;
+  
+  try {
+    const r = await fetch(`${AI_URL}/correlate`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ data: data })
+    });
+    const res = await r.json();
+    
+    // update UI
+    aiPrint(`RISK ASSESSMENT: ${res.risk_level}`, 'a');
+    aiPrint(`Score: ${res.correlation_score}/100`, 'a');
+    aiPrint(`Summary: ${res.summary}`, 'a');
+    aiPrint(`Rec: ${res.recommendation}`, 'a');
+    
+    // Visual update
+    const c5 = document.getElementById('c5');
+    if(c5) {
+      c5.style.width = res.correlation_score + '%';
+      c5.style.background = res.risk_level === 'CRITICAL' ? 'var(--r)' : res.risk_level === 'HIGH' ? 'var(--o)' : 'var(--g)';
+    }
+    document.getElementById('c5p').textContent = res.correlation_score + '%';
+    
+  } catch(e) {
+    aiPrint('Correlation Error: ' + e.message, 's');
+  }
+}
+
+async function sendAI(override){
+  if(isThinking)return;
+  const inp=document.getElementById('ai-input'),raw=(override||inp.value.trim());
+  if(!raw)return;inp.value='';
+
+  if(raw==='/clear'){document.getElementById('ai-out').innerHTML='';aiPrint('Cleared.','s');return;}
+  if(raw==='/status'){checkAI();return;}
+  if(raw==='/quake'){fetchQuakes();aiPrint('Refreshing quakes...','s');return;}
+  if(raw==='/solar'){fetchAllSolar();aiPrint('Refreshing solar...','s');return;}
+  if(raw==='/correlate'){ return correlateAI(); }
+  if(raw==='/quine'){quineRead();aiPrint('[QUINE] Source captured. Use /fix <desc> to patch.','s');return;}
+  if(raw==='/debug'){showTab('debug');runDebug();return;}
+  if(raw==='/report'){generateReport();showTab('debug');return;}
+  if(raw.startsWith('/fix')){
+    const desc=raw.slice(4).trim();
+    if(!desc){aiPrint('Usage: /fix <describe the bug or feature>','s');return;}
+    quineRead();
+    document.getElementById('fix-desc').value=desc;
+    showTab('quine');
+    return sendAI(quineCtx()+' '+desc);
+  }
+
+  if(!aiOnline){aiPrint('AI OFFLINE — run ZOEPHIA','s');return;}
+  if(!document.getElementById('pane-ai').classList.contains('active'))showTab('ai');
+  aiPrint(raw,'u');
+
+  const isQ=raw.toLowerCase().includes('fix')||raw.toLowerCase().includes('patch')||raw.toLowerCase().includes('quine')||quineSource;
+  const prompt=(isQ?quineCtx()+'\n'+raw:raw); // Chat endpoint handles context now
+  
+  isThinking=true;
+  const tk=aiPrint('thinking...','u');tk.className='am-k';
+  
+  try{
+    const endpoint = isQ ? `${AI_URL}/completion` : `${AI_URL}/chat`; // Use legacy completion for Quine (one-shot), chat for convo
+    const body = isQ ? 
+      JSON.stringify({prompt, n_predict:2000, temperature:0.2}) : 
+      JSON.stringify({prompt: raw, session_id: 'dashboard'});
+
+    const r=await fetch(endpoint,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: body
+    });
+    
+    tk.remove();
+    const j = await r.json();
+    const full = j.content;
+    
+    const re=aiPrint('','a');
+    re.textContent = full; // streaming removed for now as red-candle chat is blocking
+    document.getElementById('ai-out').scrollTop=99999;
+    
+    log(`AI: ${full.length} chars`,'ok');
+    
+    if(full.includes('// RAiPATCH:')||full.includes('```')){
+      lastPatch=full;
+      document.getElementById('patch-area').textContent=full;
+      qlog('AI patch ready — check Quine tab → APPLY PATCH','ok');
+      sendCP('ai_patch_generated');
+    }
+  }catch(e){tk.remove();aiPrint('ERROR: '+e.message,'s');aiOnline=false;document.getElementById('badge-ai').textContent='AI OFFLINE';debugErrors.push({type:'ai',source:'llama-server',error:e.message,time:new Date().toISOString()});}
+  isThinking=false;
+}
+
+function injectCtx(){aiPrint(`CTX — KP:${document.getElementById('s-kp').textContent} Bz:${document.getElementById('s-bz').textContent}nT Wind:${document.getElementById('s-wspd').textContent}km/s Events:${archive.length}`,'s');document.getElementById('ai-input').focus();}
+document.getElementById('ai-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendAI();});
+
+// ════════════════════════════════════
+// QUINE ENGINE
+// ════════════════════════════════════
+function qlog(msg,t='ok'){const o=document.getElementById('quine-log');if(!o)return;o.innerHTML+=`<div class="ql-${t}">[${new Date().toLocaleTimeString()}] ${msg}</div>`;o.scrollTop=o.scrollHeight;}
+
+function quineRead(){
+  quineSource=document.documentElement.outerHTML;
+  document.getElementById('quine-src').textContent='LENGTH: '+quineSource.length+' chars\n\n'+quineSource.slice(0,2000)+'...\n[TRUNCATED — full source captured in memory]';
+  qlog(`READ: ${quineSource.length} chars`,'ok');
+  log('Quine: source captured','ok');
+}
+
+function quineSave(){
+  const src=document.documentElement.outerHTML;
+  const b=new Blob([src],{type:'text/html'});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a');
+  a.href=u;a.download=`RAiDOS_ALL_v${Date.now()}.html`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+  qlog('Saved as download','ok');log('Quine saved','ok');
+  sendCP('quine_save');
+}
+
+function quineToAI(){
+  if(!quineSource)quineRead();
+  const desc=document.getElementById('fix-desc').value||'Review my source code for bugs and improvements.';
+  sendAI('/fix '+desc);
+  showTab('ai');
+}
+
+function sendFixToAI(){
+  const desc=document.getElementById('fix-desc').value.trim();
+  if(!desc){qlog('Describe the fix first','w');return;}
+  quineRead();sendAI('/fix '+desc);showTab('ai');
+}
+
+function applyPatch(){
+  if(!lastPatch){qlog('No patch queued — use /fix first','e');return;}
+  const m=lastPatch.match(/```[\w]*\n?([\s\S]+?)```/)||lastPatch.match(/(\/\/ RAiPATCH:[\s\S]+)/);
+  if(!m){qlog('Cannot parse patch block from AI response','e');return;}
+  document.getElementById('patch-area').textContent=m[1];
+  qlog('Patch extracted. SAVE v++ to download with patch applied.','ok');
+  qlog('NOTE: Browser cannot write files directly — download then replace your file.','w');
+}
+
+function copyPatch(){
+  const txt=document.getElementById('patch-area').textContent;
+  if(!txt||txt.includes('AI-generated patches')){qlog('No patch to copy yet','w');return;}
+  navigator.clipboard.writeText(txt).then(()=>qlog('Patch copied to clipboard','ok'));
+}
+
+function exportToExternal(){
+  if(!quineSource)quineRead();
+  const errors=debugErrors.slice(-10).map(e=>`${e.type}/${e.source}: ${e.error}`).join('\n');
+  const report=`=== RAiDOS CODE EXPORT FOR EXTERNAL AI ===\n#RAICANDISH | ${new Date().toISOString()}\n\nDESCRIBED ISSUE:\n${document.getElementById('fix-desc').value||'[describe your issue here]'}\n\nRECENT ERRORS:\n${errors||'none'}\n\nSOURCE CODE:\n${quineSource||'[click READ SELF first]'}\n\n=== END EXPORT ===`;
+  const b=new Blob([report],{type:'text/plain'});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a');a.href=u;a.download='RAiDOS_export_for_AI.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+  qlog('Exported for external AI','ok');
+}
+
+// ════════════════════════════════════
+// DEBUG ENGINE
+// ════════════════════════════════════
+function dlog(msg,t='info'){
+  const dl=document.getElementById('debug-log');
+  const ts=new Date().toLocaleTimeString();
+  dl.innerHTML+=`<div class="de ${t}">[${ts}] ${msg}</div>`;
+  dl.scrollTop=dl.scrollHeight;
+  document.getElementById('badge-debug').textContent=t==='err'?'ERRORS FOUND':t==='warn'?'WARNINGS':'SCANNED';
+  document.getElementById('badge-debug').style.color=t==='err'?'var(--r)':t==='warn'?'var(--y)':'var(--g)';
+}
+
+async function runDebug(){
+  document.getElementById('debug-log').innerHTML='';
+  debugErrors=[];
+  dlog('=== RAiDOS FULL DIAGNOSTIC SCAN ===','info');
+  dlog(`Timestamp: ${new Date().toISOString()}`,'info');
+  dlog(`Session uptime: ${Math.floor((Date.now()-sessionStart)/60000)} min`,'info');
+  await debugApis();
+  await debugAI();
+  debugSelf();
+  dlog('=== SCAN COMPLETE ===','info');
+  log('Debug scan complete: '+debugErrors.length+' issues found','info');
+}
+
+async function debugApis(){
+  dlog('--- API TESTS ---','info');
+  const apis=[
+    {name:'USGS Quakes',url:'https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minmagnitude=6.3&limit=1'},
+    {name:'NOAA Plasma',url:'https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json'},
+    {name:'NOAA Mag',url:'https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json'},
+    {name:'NOAA KP',url:'https://services.swpc.noaa.gov/products/noaa-estimated-planetary-k-index-1-minute.json'},
+    {name:'NOAA X-Ray',url:'https://services.swpc.noaa.gov/json/goes/primary/xrays-1-minute.json'},
+    {name:'NOAA Proton',url:'https://services.swpc.noaa.gov/json/goes/primary/integral-protons-1-minute.json'},
+    {name:'NOAA Alerts',url:'https://services.swpc.noaa.gov/json/notifications.json'},
+  ];
+  for(const api of apis){
+    try{
+      const r=await fetch(api.url,{signal:AbortSignal.timeout(5000)});
+      if(r.ok){
+        const d=await r.json();
+        const len=Array.isArray(d)?d.length:Object.keys(d).length;
+        dlog(`✓ ${api.name} — OK (${len} records)`,'pass');
+      }else{
+        dlog(`✗ ${api.name} — HTTP ${r.status}`,'err');
+        debugErrors.push({type:'api',source:api.name,error:'HTTP '+r.status,time:new Date().toISOString()});
+      }
+    }catch(e){
+      dlog(`✗ ${api.name} — ${e.message}`,'err');
+      debugErrors.push({type:'api',source:api.name,error:e.message,time:new Date().toISOString()});
+    }
+  }
+}
+
+async function debugAI(){
+  dlog('--- AI SERVICE TEST ---','info');
+  try{
+    const r=await fetch(`${AI_URL}/health`,{signal:AbortSignal.timeout(3000)});
+    if(r.ok){dlog('✓ llama-server :8081 — ONLINE','pass');}
+    else{dlog('✗ llama-server :8081 — HTTP '+r.status,'err');debugErrors.push({type:'service',source:'llama-server',error:'HTTP '+r.status,time:new Date().toISOString()});}
+  }catch(e){
+    dlog('✗ llama-server :8081 — OFFLINE (run rai_launch.sh)','err');
+    debugErrors.push({type:'service',source:'llama-server',error:e.message,time:new Date().toISOString()});
+  }
+  try{
+    const r=await fetch(`${EMAIL_URL}/health`,{signal:AbortSignal.timeout(2000)});
+    if(r.ok){dlog('✓ Email bridge :8082 — ONLINE','pass');document.getElementById('email-bridge-st').textContent='ONLINE :8082';document.getElementById('email-bridge-st').style.color='var(--g)';}
+    else{dlog('⚠ Email bridge :8082 — HTTP '+r.status,'warn');}
+  }catch(e){
+    dlog('⚠ Email bridge :8082 — OFFLINE (optional, see INSTRUCTIONS.txt)','warn');
+    document.getElementById('email-bridge-st').textContent='OFFLINE — run rai_email.py';
+  }
+}
+
+function debugSelf(){
+  dlog('--- SELF-SCAN ---','info');
+  const checks=[
+    [document.getElementById('s-kp').textContent!=='--','Solar KP data populated'],
+    [archive.length>=0,'Quake archive initialized'],
+    [typeof fetch!=='undefined','fetch API available'],
+    [typeof localStorage!=='undefined','localStorage available'],
+    [document.getElementById('ai-out')!==null,'AI output element exists'],
+    [document.getElementById('quine-src')!==null,'Quine source element exists'],
+    [typeof AudioContext!=='undefined'||typeof webkitAudioContext!=='undefined','AudioContext available'],
+  ];
+  checks.forEach(([pass,msg])=>{
+    if(pass)dlog('✓ '+msg,'pass');
+    else{dlog('✗ '+msg,'err');debugErrors.push({type:'self',source:'DOM',error:msg+' FAILED',time:new Date().toISOString()});}
+  });
+  dlog(`Solar KP: ${document.getElementById('s-kp').textContent} | Wind: ${document.getElementById('s-wspd').textContent}km/s | Bz: ${document.getElementById('s-bz').textContent}nT`,'info');
+  dlog(`Quake archive: ${archive.length} events | AI: ${aiOnline?'ONLINE':'OFFLINE'}`,'info');
+  dlog(`Errors collected: ${debugErrors.length}`,'info');
+  if(debugErrors.length===0)dlog('✓ NO ERRORS DETECTED','pass');
+}
+
+function clearDebug(){document.getElementById('debug-log').innerHTML='';debugErrors=[];}
+
+function sendDebugToAI(){
+  if(!aiOnline){ai('/debug');return;}
+  const summary=debugErrors.length?debugErrors.map(e=>`[${e.type}] ${e.source}: ${e.error}`).join('\n'):'No errors detected';
+  sendAI(`Debug scan found the following issues:\n${summary}\n\nFor each error, explain the likely cause and provide a fix. Be specific.`);
+  showTab('ai');
+}
+
+function buildStatusReport(){
+  return `=== RAiDOS STATUS REPORT ===\n#RAICANDISH | ${new Date().toISOString()}\nUptime: ${Math.floor((Date.now()-sessionStart)/60000)} min\n\nSOLAR DATA:\n  KP: ${document.getElementById('s-kp').textContent}\n  Wind: ${document.getElementById('s-wspd').textContent} km/s\n  Bz: ${document.getElementById('s-bz').textContent} nT\n  Proton: ${document.getElementById('s-prot').textContent} pfu\n\nSEISMIC (72hr M6.3+): ${archive.length}\n${archive.slice(0,5).map(q=>`  M${q.mag} ${q.place} ${q.t}`).join('\n')}\n\nSERVICES:\n  AI (llama-server :8081): ${aiOnline?'ONLINE':'OFFLINE'}\n  Dashboard (:8080): local\n  Bridge: ${bridgeUrl||'not set'}\n\nERRORS (${debugErrors.length}):\n${debugErrors.slice(-5).map(e=>`  [${e.type}] ${e.source}: ${e.error}`).join('\n')||'  none'}\n\n-- RAiDOS ALL-IN-ONE v4.1 #RAICANDISH`;
+}
+
+function generateReport(){
+  if(debugErrors.length===0)runDebug();
+  setTimeout(()=>{
+    const report=`=== RAiDOS BUG REPORT FOR AI ASSISTANT ===\n${buildStatusReport()}\n\nDETAILED ERROR LOG (${debugErrors.length} issues):\n${debugErrors.map((e,i)=>`\n${i+1}. TYPE: ${e.type}\n   SOURCE: ${e.source}\n   ERROR: ${e.error}\n   TIME: ${e.time}`).join('')||'\n  No errors detected.'}\n\nSOURCE FINGERPRINT:\n  File: RAiDOS_ALL.html (single file)\n  Version: v4.1\n  Quine: ${quineSource?quineSource.length+' chars captured':'not captured (click QUINE tab > READ SELF)'}\n\nTO USE WITH EXTERNAL AI:\n1. Copy this entire report\n2. Paste into Claude.ai, ChatGPT, or any AI\n3. Ask: "Please fix these issues in my code"\n4. Paste the fixed code back into the QUINE tab\n\n=== END REPORT ===`;
+    document.getElementById('report-out').textContent=report;
+    log('Bug report generated','ok');
+  },500);
+}
+
+function copyReport(){
+  const txt=document.getElementById('report-out').textContent;
+  navigator.clipboard.writeText(txt).then(()=>log('Report copied to clipboard','ok'));
+}
+
+function exportReport(){
+  const txt=document.getElementById('report-out').textContent;
+  const b=new Blob([txt],{type:'text/plain'});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a');a.href=u;a.download='RAiDOS_bug_report.txt';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+  log('Bug report exported','ok');
+}
+
+function openClaude(){
+  const txt=document.getElementById('report-out').textContent;
+  if(txt&&!txt.includes('Click GENERATE')){
+    navigator.clipboard.writeText(txt).then(()=>{
+      log('Report copied — paste into Claude.ai','ok');
+      window.open('https://claude.ai','_blank');
+    });
+  }else{
+    window.open('https://claude.ai','_blank');
+  }
+}
+
+function openChatGPT(){
+  const txt=document.getElementById('report-out').textContent;
+  if(txt&&!txt.includes('Click GENERATE')){navigator.clipboard.writeText(txt).then(()=>{log('Report copied — paste into ChatGPT','ok');window.open('https://chatgpt.com','_blank');});}
+  else{window.open('https://chatgpt.com','_blank');}
+}
+
+function mailReport(){
+  const txt=document.getElementById('report-out').textContent||buildStatusReport();
+  const s=encodeURIComponent('[RAiDOS] Bug Report '+new Date().toISOString().slice(0,16));
+  const b=encodeURIComponent(txt);
+  window.open(`mailto:isukirirai@gmail.com?subject=${s}&body=${b}`);
+}
+
+// ════════════════════════════════════
+// EMAIL CHECKPOINTS
+// ════════════════════════════════════
+document.getElementById('email-count').textContent=emailCount;
+
+async function sendCP(reason,data={}){
+  emailCount++;localStorage.setItem('rai_ec',emailCount);
+  document.getElementById('email-count').textContent=emailCount;
+  const ts=new Date().toISOString();
+  const subject=`[RAiDOS] #${emailCount} — ${reason.toUpperCase()} — ${ts.slice(0,16)}`;
+  const body=buildStatusReport()+'\n\nCHECKPOINT REASON: '+reason+'\n'+(Object.keys(data).length?'EVENT: '+JSON.stringify(data):'');
+  let sent=false;
+  try{
+    const r=await fetch(EMAIL_URL+'/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:'isukirirai@gmail.com',subject,body}),signal:AbortSignal.timeout(3000)});
+    if(r.ok)sent=true;
+  }catch(e){}
+  if(!sent&&(reason==='manual'||reason==='status'||reason==='debug_report'||reason==='quine_snap')){
+    window.open(`mailto:isukirirai@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+  }
+  const tl=document.getElementById('email-last');
+  if(tl){tl.textContent=`#${emailCount} ${reason} ${ts.slice(11,16)}`;tl.style.color=sent?'var(--y)':'#3a3a00';}
+  log(`Checkpoint #${emailCount}: ${reason} ${sent?'SENT':'→ mailto'}`,sent?'ok':'warn');
+}
+
+function sendCustomCP(){
+  const msg=document.getElementById('compose-area').value;
+  if(!msg)return;
+  const subject=`[RAiDOS] Custom — ${new Date().toISOString().slice(0,16)}`;
+  window.open(`mailto:isukirirai@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`);
+}
+
+// ════════════════════════════════════
+// WEEBLY BRIDGE
+// ════════════════════════════════════
+function setBridge(){
+  const v=document.getElementById('tunnel-in').value.trim().replace(/\/$/,'');
+  if(!v)return;
+  bridgeUrl=v;localStorage.setItem('rai_bridge',v);
+  const tl=document.getElementById('tunnel-link');if(tl){tl.href=v;tl.textContent=v;}
+  log('Bridge URL set: '+v,'ok');
+}
+function testBridge(){if(!bridgeUrl){log('Set bridge URL first','warn');return;}window.open(bridgeUrl,'_blank');}
+function genEmbed(){
+  if(!bridgeUrl){document.getElementById('embed-preview').textContent='Set your tunnel URL first (run: npx lt --port 8080)';return;}
+  const code=`<iframe src="${bridgeUrl}/RAiDOS_ALL.html"\n  width="100%" height="900"\n  frameborder="0"\n  style="border:none;background:#000;">\n</iframe>`;
+  document.getElementById('embed-preview').textContent=code;
+}
+function copyEmbed(){
+  const txt=document.getElementById('embed-preview').textContent;
+  if(!txt||txt.includes('Set your')){log('Generate embed first','warn');return;}
+  navigator.clipboard.writeText(txt).then(()=>log('Embed iframe copied','ok'));
+}
+function copyFullEmbed(){
+  if(!bridgeUrl){log('Set bridge URL first','warn');return;}
+  const code=`<!-- RAiDOS ALL-IN-ONE EMBED — #RAICANDISH -->\n<div style="width:100%;background:#000;border:1px solid #1a1a1a;">\n  <iframe src="${bridgeUrl}/RAiDOS_ALL.html"\n    width="100%" height="900"\n    frameborder="0"\n    allow="autoplay"\n    style="border:none;display:block;">\n  </iframe>\n</div>`;
+  navigator.clipboard.writeText(code).then(()=>log('Full embed code copied','ok'));
+}
+
+if(bridgeUrl){
+  document.getElementById('tunnel-in').value=bridgeUrl;
+  const tl=document.getElementById('tunnel-link');if(tl){tl.href=bridgeUrl;tl.textContent=bridgeUrl;}
+}
+
+// ════════════════════════════════════
+// IMAGE REFRESH
+// ════════════════════════════════════
+function refreshImages(){
+  const ts=Date.now();
+  const si=document.getElementById('sdo-img');if(si)si.src='https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_0171.jpg?'+ts;
+  const ei=document.getElementById('enlil-img');if(ei)ei.src='https://services.swpc.noaa.gov/images/animations/enlil/latest.jpg?'+ts;
+}
+
+// ════════════════════════════════════
+// INIT
+// ════════════════════════════════════
+initClocks();setInterval(tickClocks,1000);
+
+log('RAiDOS ALL-IN-ONE v4.1 BOOT','info');
+log('#RAICANDISH #RYCANDISH #RYANCANDISH','ok');
+
+fetchQuakes();fetchAllSolar();checkAI();refreshImages();refreshIndex();
+
+setInterval(fetchQuakes,5*60*1000);
+setInterval(fetchAllSolar,5*60*1000);
+setInterval(checkAI,30*1000);
+setInterval(refreshImages,5*60*1000);
+setInterval(refreshIndex, 30000);
+setInterval(()=>sendCP('6hr_uptime'),6*3600*1000);
+</script>
+</body>
+</html>
