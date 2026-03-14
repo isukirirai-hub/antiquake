@@ -1,8 +1,8 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>RAiDOS // ALL-IN-ONE // #RAICANDISH</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
@@ -49,23 +49,6 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 #pane-main{grid-template-columns:1fr 1fr;gap:10px;}
 #pane-solar{grid-template-columns:1fr 1fr;gap:10px;}
 #pane-seismic{grid-template-columns:1fr;gap:10px;}
-#pane-sdo{grid-template-columns:1fr;gap:10px;}
-#pane-xwidgets{grid-template-columns:1fr;gap:10px;}
-#pane-datatree{grid-template-columns:1fr;gap:10px;}
-
-/* data tree specific */
-.tree-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
-.node { background: #050505; border: 1px solid #1a1a1a; padding: 12px; }
-.node:hover { border-color: var(--c); }
-.atitle { color: var(--y); border-bottom: 1px dashed #222; padding-bottom: 5px; margin-bottom: 8px; display: flex; justify-content: space-between; font-size: 0.9em; }
-.ctag { font-size: 0.7em; color: #444; background: #111; padding: 1px 5px; }
-.tlist { list-style: none; padding-left: 5px; }
-.tlist li { margin-bottom: 5px; position: relative; padding-left: 12px; font-size: 0.85em; }
-.tlist li::before { content: "├"; position: absolute; left: 0; color: #222; }
-.tlist li:last-child::before { content: "└"; }
-.tlink { color: var(--g); text-decoration: none; font-size: 0.9em; opacity: 0.7; }
-.tlink:hover { opacity: 1; color: var(--c); }
-.tlabel { color: #666; font-size: 0.8em; display: block; }
 
 /* panel cards */
 .card{background:var(--card);border:1px solid var(--border);}
@@ -187,7 +170,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 
 <!-- TOPBAR -->
 <div id="topbar">
-  <div class="logo"><span>#RAi</span>DOS // ALL-IN-ONE v4.1</div>
+  <div class="logo"><span>#RAi</span>DOS // ALL-IN-ONE v4.2</div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
     <span><span class="dot dg"></span>USGS</span>
     <span><span class="dot dy"></span>NOAA</span>
@@ -202,14 +185,11 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 <div id="tabnav">
   <div class="tab t-main active" onclick="showTab('main')">□ OVERVIEW</div>
   <div class="tab t-main" onclick="showTab('solar')">☀ SOLAR</div>
-  <div class="tab t-main" onclick="showTab('sdo')">☀ SDO NASA</div>
   <div class="tab t-main" onclick="showTab('seismic')">⚠ SEISMIC</div>
-  <div class="tab t-main" onclick="showTab('datatree')">⚲ DATA TREE</div>
   <div class="tab t-ai" onclick="showTab('ai')">□ AI CLI</div>
   <div class="tab t-quine" onclick="showTab('quine')">□ QUINE / SELF-EDIT</div>
   <div class="tab t-debug" onclick="showTab('debug')">□ DEBUG ENGINE</div>
   <div class="tab t-email" onclick="showTab('email')">□ CHECKPOINTS</div>
-  <div class="tab t-web" onclick="showTab('xwidgets')">□ X-WIDGETS</div>
   <div class="tab t-web" onclick="showTab('web')">□ WEEBLY BRIDGE</div>
 </div>
 
@@ -251,16 +231,6 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
       <div class="crow"><div class="clb">Composite Risk</div><div class="ctr"><div class="cfi" id="c5" style="width:0%;background:var(--g)"></div></div><div class="cpct" id="c5p">--</div></div>
     </div>
   </div>
-  <div class="card full">
-    <div class="ch"><span>□ QUICK LINKS</span></div>
-    <div class="cb" style="display:flex;gap:10px;flex-wrap:wrap;padding:12px;">
-        <a href="https://www.candish.me/xquakeclock.html" target="_blank" style="color:var(--g);text-decoration:none;border:1px solid #1a3a1a;padding:4px 8px;">XQUAKECLOCK</a>
-        <a href="https://www.candish.me/scout.html" target="_blank" style="color:var(--c);text-decoration:none;border:1px solid #0a3a3a;padding:4px 8px;">SCOUT</a>
-        <a href="https://www.candish.me/sophiar.html" target="_blank" style="color:var(--p);text-decoration:none;border:1px solid #2a002a;padding:4px 8px;">SOPHIAR</a>
-        <a href="https://www.candish.me/xrai-chat.html" target="_blank" style="color:var(--y);text-decoration:none;border:1px solid #2a2a00;padding:4px 8px;">XRAI CHAT</a>
-        <a href="https://www.candish.me/8080.html" target="_blank" style="color:var(--o);text-decoration:none;border:1px solid #2a1a00;padding:4px 8px;">8080</a>
-    </div>
-  </div>
 </div>
 
 <!-- SOLAR -->
@@ -298,35 +268,6 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
   </div>
 </div>
 
-<!-- SDO NASA -->
-<div class="pane" id="pane-sdo">
-  <div class="card full">
-    <div class="ch"><span>☀ SDO NASA IMAGE GRID</span><button class="rbtn" onclick="refreshImages()">↺ REFRESH</button></div>
-    <div class="cb" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:5px;padding:5px;background:#000;">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0193pfss.jpg" style="width:100%;border:1px solid #111;" title="0193 PFSS">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.jpg" style="width:100%;border:1px solid #111;" title="0304">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/f_094_335_193pfss.jpg" style="width:100%;border:1px solid #111;" title="Composite PFSS">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/f_HMImag_171pfss.jpg" style="width:100%;border:1px solid #111;" title="HMI Mag 171 PFSS">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_HMIBC.jpg" style="width:100%;border:1px solid #111;" title="HMI BC">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_HMIIC.jpg" style="width:100%;border:1px solid #111;" title="HMI IC">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_211193171.jpg" style="width:100%;border:1px solid #111;" title="Composite 211/193/171">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0094pfss.jpg" style="width:100%;border:1px solid #111;" title="0094 PFSS">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0171pfss.jpg" style="width:100%;border:1px solid #111;" title="0171 PFSS">
-      <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0131.jpg" style="width:100%;border:1px solid #111;" title="0131">
-    </div>
-  </div>
-</div>
-
-<!-- X-WIDGETS -->
-<div class="pane" id="pane-xwidgets">
-  <div class="card full">
-    <div class="ch"><span>□ METEOAGENT K-INDEX</span></div>
-    <div class="cb" style="padding:0;">
-       <iframe src="https://api.meteoagent.com/widgets/v1/kindex" style="border:0;width:100%;height:500px;"></iframe>
-    </div>
-  </div>
-</div>
-
 <!-- SEISMIC -->
 <div class="pane" id="pane-seismic">
   <div class="card full">
@@ -335,101 +276,6 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
       <button class="rbtn" onclick="fetchQuakes()">↺ SYNC</button>
     </div>
     <div class="cb" id="quake-full" style="max-height:460px;overflow-y:auto;">SCANNING...</div>
-  </div>
-</div>
-
-<!-- DATA TREE -->
-<div class="pane" id="pane-datatree">
-  <div class="card full">
-    <div class="ch"><span>⚲ GLOBAL SOLAR DATA TREE</span></div>
-    <div class="cb">
-      <div class="tree-grid">
-        <!-- NOAA -->
-        <div class="node">
-          <div class="atitle">NOAA SWPC <span class="ctag">USA</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">Solar Wind (JSON)</span><a class="tlink" href="https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json" target="_blank">/rtsw_wind_1m.json</a></li>
-            <li><span class="tlabel">K-index (JSON)</span><a class="tlink" href="https://services.swpc.noaa.gov/products/noaa-estimated-planetary-k-index-1-minute.json" target="_blank">/k-index-1-minute.json</a></li>
-            <li><span class="tlabel">X-Ray Flux</span><a class="tlink" href="https://services.swpc.noaa.gov/json/goes/primary/xrays-1-minute.json" target="_blank">/xrays-1-minute.json</a></li>
-            <li><span class="tlabel">ENLIL Prediction</span><a class="tlink" href="https://services.swpc.noaa.gov/products/animations/enlil.json" target="_blank">/animations/enlil.json</a></li>
-          </ul>
-        </div>
-        <!-- SDO -->
-        <div class="node">
-          <div class="atitle">SDO MISSION <span class="ctag">NASA</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">AIA 171 (Gold)</span><a class="tlink" href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_0171.jpg" target="_blank">/latest_4096_0171.jpg</a></li>
-            <li><span class="tlabel">AIA 193 (Bronze)</span><a class="tlink" href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_0193.jpg" target="_blank">/latest_4096_0193.jpg</a></li>
-            <li><span class="tlabel">HMI Magnetogram</span><a class="tlink" href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_HMIB.jpg" target="_blank">/latest_4096_HMIB.jpg</a></li>
-          </ul>
-        </div>
-        <!-- SIDC -->
-        <div class="node">
-          <div class="atitle">SIDC / ROB <span class="ctag">BELGIUM</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">Daily Ursigram</span><a class="tlink" href="https://www.sidc.be/SILSO/ursigrams" target="_blank">sidc.be/ursigrams</a></li>
-            <li><span class="tlabel">Sunspot Number</span><a class="tlink" href="https://www.sidc.be/SILSO/datafiles" target="_blank">sidc.be/datafiles</a></li>
-            <li><span class="tlabel">Presto Alerts</span><a class="tlink" href="https://www.sidc.be/products/presto/" target="_blank">sidc.be/presto/</a></li>
-          </ul>
-        </div>
-        <!-- ESA -->
-        <div class="node">
-          <div class="atitle">ESA SPACE WEATHER <span class="ctag">EU</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">Weather Portal</span><a class="tlink" href="https://swe.ssa.esa.int/" target="_blank">swe.ssa.esa.int</a></li>
-            <li><span class="tlabel">Solar Orbiter (SOAR)</span><a class="tlink" href="http://soar.esac.esa.int/soar/" target="_blank">soar.esac.esa.int</a></li>
-          </ul>
-        </div>
-        <!-- NICT -->
-        <div class="node">
-          <div class="atitle">NICT <span class="ctag">JAPAN</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">Ionosphere Realtime</span><a class="tlink" href="https://wdc.nict.go.jp/Ionosphere/realtime/" target="_blank">nict.go.jp/realtime/</a></li>
-            <li><span class="tlabel">Forecast</span><a class="tlink" href="https://swc.nict.go.jp/en/" target="_blank">swc.nict.go.jp</a></li>
-          </ul>
-        </div>
-        <!-- BOM -->
-        <div class="node">
-          <div class="atitle">BOM ASWFC <span class="ctag">AUSTRALIA</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">HF Propagation</span><a class="tlink" href="https://www.sws.bom.gov.au/HF_Systems/6/5" target="_blank">bom.gov.au/HF_Systems</a></li>
-            <li><span class="tlabel">Radio Flux</span><a class="tlink" href="https://www.sws.bom.gov.au/Solar/2/2" target="_blank">bom.gov.au/Solar</a></li>
-          </ul>
-        </div>
-        <!-- GONG -->
-        <div class="node">
-          <div class="atitle">GONG NETWORK <span class="ctag">GLOBAL</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">H-Alpha Realtime</span><a class="tlink" href="http://halpha.nso.edu/" target="_blank">halpha.nso.edu</a></li>
-            <li><span class="tlabel">Magnetograms</span><a class="tlink" href="https://gong.nso.edu/data/magmap/" target="_blank">gong.nso.edu/magmap</a></li>
-          </ul>
-        </div>
-        <!-- SOHO -->
-        <div class="node">
-          <div class="atitle">SOHO / LASCO <span class="ctag">ESA/NASA</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">LASCO C2</span><a class="tlink" href="https://sohowww.nascom.nasa.gov/data/realtime/c2/1024/latest.jpg" target="_blank">/c2/1024/latest.jpg</a></li>
-            <li><span class="tlabel">LASCO C3</span><a class="tlink" href="https://sohowww.nascom.nasa.gov/data/realtime/c3/1024/latest.jpg" target="_blank">/c3/1024/latest.jpg</a></li>
-          </ul>
-        </div>
-        <!-- INTERMAGNET -->
-        <div class="node">
-          <div class="atitle">INTERMAGNET <span class="ctag">GLOBAL</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">Data Download</span><a class="tlink" href="https://intermagnet.org/data_download.html" target="_blank">intermagnet.org</a></li>
-            <li><span class="tlabel">GIN Node</span><a class="tlink" href="https://imag-data.bgs.ac.uk/GIN_V1/GINForms2" target="_blank">imag-data.bgs.ac.uk</a></li>
-          </ul>
-        </div>
-        <!-- Radio Flux -->
-        <div class="node">
-          <div class="atitle">SOLAR RADIO FLUX <span class="ctag">GLOBAL</span></div>
-          <ul class="tlist">
-            <li><span class="tlabel">Penticton 10.7cm</span><a class="tlink" href="https://lasp.colorado.edu/lisird/data/penticton_radio_flux/" target="_blank">lasp.colorado.edu</a></li>
-            <li><span class="tlabel">DRAO Monitoring</span><a class="tlink" href="https://nrc.canada.ca/en/research-development/research-collaboration/research-centres/herzberg-astronomy-astrophysics-research-centre/research-facilities/dominion-radio-astrophysical-observatory" target="_blank">nrc.canada.ca (DRAO)</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -614,40 +460,11 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
   <div id="syslog"></div>
 </div>
 
-<div style="background:#050505;border-top:1px solid #111;padding:15px;margin-top:20px;">
-  <div style="font-size:0.7em;color:var(--c);margin-bottom:8px;letter-spacing:2px;">□ RAiDOS LOCAL INDEX</div>
-  <ul id="local-index" style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:15px;font-size:0.65em;">
-  </ul>
-  <div id="index-status" style="font-size:0.55em;color:#333;margin-top:8px;">Initializing scan...</div>
-</div>
-
-<div id="footer">
-  <a href="PROJECTS.md" target="_blank" style="color:#222;text-decoration:none;margin-right:10px;">[PROJECTS MAP]</a>
-  <a href="/dev-projects/" target="_blank" style="color:#222;text-decoration:none;margin-right:10px;">[DEV PROJECTS]</a>
-  <a href="/" target="_blank" style="color:#222;text-decoration:none;margin-right:10px;">[DIR LISTING]</a>
-  <a href="RAIDOS.html" target="_blank" style="color:#222;text-decoration:none;">[ORIGINAL]</a>
-  <br>
-  #RAICANDISH #RYCANDISH #RYANCANDISH // RAiDOS ALL-IN-ONE v4.1 // CANDISH.ME © 2026
-</div>
+<div id="footer">#RAICANDISH #RYCANDISH #RYANCANDISH // RAiDOS ALL-IN-ONE v4.1 // CANDISH.ME © 2026</div>
 
 <!-- ═══════════════ SCRIPTS ═══════════════ -->
 <script>
 'use strict';
-
-function refreshIndex() {
-    const list = document.getElementById('local-index');
-    const status = document.getElementById('index-status');
-    if(!list || !status) return;
-    const nodes = [
-        {n:'LOCAL CORE', u:'RAId0SLocalV1.html'},
-        {n:'ORIGINAL', u:'RAIDOS.html'},
-        {n:'PROJECTS MAP', u:'PROJECTS.md'},
-        {n:'DEV ASSETS', u:'/dev-projects/'},
-        {n:'CANDISH.ME', u:'https://www.candish.me'}
-    ];
-    list.innerHTML = nodes.map(n=>`<li><a href="${n.u}" target="_blank" style="color:var(--g);text-decoration:none;"><span>□</span> ${n.n}</a></li>`).join('');
-    status.innerText = `Last Index Sync: ${new Date().toLocaleTimeString()} | ${nodes.length} nodes active`;
-}
 // ═══════════════════════════════════════════════
 // RAiDOS ALL-IN-ONE v4.1
 // #RAICANDISH #RYCANDISH #RYANCANDISH
@@ -684,7 +501,7 @@ function log(msg,t='ok'){const s=document.getElementById('syslog');const ts=new 
 async function fetchQuakes(){
   try{
     const since=new Date(Date.now()-72*3600*1000).toISOString();
-    const r=await fetch(`http://localhost:8080/api/usgs/fdsnws/event/1/query?format=geojson&minmagnitude=6.3&starttime=${since}&orderby=time`);
+    const r=await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minmagnitude=6.3&starttime=${since}&orderby=time`);
     if(!r.ok)throw new Error('HTTP '+r.status);
     const d=await r.json();
     archive=d.features.map(f=>({mag:f.properties.mag.toFixed(1),place:f.properties.place,time:f.properties.time,depth:f.geometry.coordinates[2].toFixed(0),t:new Date(f.properties.time).toUTCString().slice(0,25)}));
@@ -707,12 +524,12 @@ function sv(id,val,w,a){
   ids.forEach(i=>{const el=document.getElementById(i);if(!el)return;el.textContent=val;const n=parseFloat(val);el.className='sv';if(!isNaN(n)){if(i.includes('bz'))el.classList.add(n<a?'alert':n<w?'warn':'ok');else el.classList.add(n>a?'alert':n>w?'warn':'ok');}});
 }
 
-async function fetchPlasma(){try{const r=await fetch('http://localhost:8080/api/noaa/json/rtsw/rtsw_wind_1m.json');const d=await r.json();const l=d.filter(x=>x.speed&&x.density&&x.temperature).slice(-1)[0];if(!l)return;sv('s-wspd',parseFloat(l.speed).toFixed(0),700,900);sv('s-dens',parseFloat(l.density).toFixed(1),15,30);sv('s-temp',(parseFloat(l.temperature)/1e6).toFixed(2),1,3);log(`Wind: ${parseFloat(l.speed).toFixed(0)}km/s`,'info');}catch(e){log('Plasma fail: '+e.message,'err');debugErrors.push({type:'api',source:'NOAA/plasma',error:e.message,time:new Date().toISOString()});}}
-async function fetchMag(){try{const r=await fetch('http://localhost:8080/api/noaa/json/rtsw/rtsw_mag_1m.json');const d=await r.json();const l=d.filter(x=>x.bz_gsm!==null).slice(-1)[0];if(!l)return;sv('s-bz',parseFloat(l.bz_gsm).toFixed(1),-5,-15);['s-bt','s2-bt'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=parseFloat(l.bt).toFixed(1);});}catch(e){debugErrors.push({type:'api',source:'NOAA/mag',error:e.message,time:new Date().toISOString()});}}
-async function fetchKp(){try{const r=await fetch('http://localhost:8080/api/noaa/products/noaa-estimated-planetary-k-index-1-minute.json');const d=await r.json();const kp=parseFloat(d.slice(-1)[0][1]).toFixed(1);sv('s-kp',kp,5,7);const f=document.getElementById('kp-fill');if(f){f.style.width=Math.min(100,(kp/9)*100)+'%';f.style.background=kp<4?'var(--g)':kp<7?'var(--y)':'var(--r)';}if(parseFloat(kp)>=7){log(`KP=${kp} STORM`,'warn');sendCP('kp_storm',{kp});}}catch(e){debugErrors.push({type:'api',source:'NOAA/kp',error:e.message,time:new Date().toISOString()});}}
-async function fetchXray(){try{const r=await fetch('http://localhost:8080/api/noaa/json/goes/primary/xrays-1-minute.json');const d=await r.json();const l=d.filter(x=>x.flux).slice(-1)[0];if(!l)return;const flux=parseFloat(l.flux);sv('s-xray',flux.toExponential(2),1e-5,1e-4);const cls=flux>=1e-4?'X':flux>=1e-5?'M':flux>=1e-6?'C':flux>=1e-7?'B':'A';const xc=document.getElementById('xray-class');if(xc){xc.textContent=`Flare: ${cls} (${flux.toExponential(2)} W/m²)`;xc.style.color=flux>=1e-5?'var(--r)':flux>=1e-6?'var(--y)':'#333';}}catch(e){debugErrors.push({type:'api',source:'NOAA/xray',error:e.message,time:new Date().toISOString()});}}
-async function fetchProton(){try{const r=await fetch('http://localhost:8080/api/noaa/json/goes/primary/integral-protons-1-minute.json');const d=await r.json();const l=d.filter(x=>x.energy&&x.energy.includes('10')&&x.flux).slice(-1)[0];if(!l)return;sv('s-prot',parseFloat(l.flux).toFixed(2),10,100);}catch(e){debugErrors.push({type:'api',source:'NOAA/proton',error:e.message,time:new Date().toISOString()});}}
-async function fetchAlerts(){try{const r=await fetch('http://localhost:8080/api/noaa/json/notifications.json');const d=await r.json();const box=document.getElementById('alerts-full');if(!box)return;if(!d.length){box.innerHTML='<div style="color:#222">No active alerts</div>';return;}box.innerHTML=d.slice(0,8).map(a=>`<div class="ali"><div style="color:var(--y);font-size:0.8em;">${a.product_id}</div><div>${(a.message_body||'').slice(0,200).replace(/\n/g,' ')}...</div></div>`).join('');}catch(e){}}
+async function fetchPlasma(){try{const r=await fetch('https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json');const d=await r.json();const l=d.filter(x=>x.speed&&x.density&&x.temperature).slice(-1)[0];if(!l)return;sv('s-wspd',parseFloat(l.speed).toFixed(0),700,900);sv('s-dens',parseFloat(l.density).toFixed(1),15,30);sv('s-temp',(parseFloat(l.temperature)/1e6).toFixed(2),1,3);log(`Wind: ${parseFloat(l.speed).toFixed(0)}km/s`,'info');}catch(e){log('Plasma fail: '+e.message,'err');debugErrors.push({type:'api',source:'NOAA/plasma',error:e.message,time:new Date().toISOString()});}}
+async function fetchMag(){try{const r=await fetch('https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json');const d=await r.json();const l=d.filter(x=>x.bz_gsm!==null).slice(-1)[0];if(!l)return;sv('s-bz',parseFloat(l.bz_gsm).toFixed(1),-5,-15);['s-bt','s2-bt'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=parseFloat(l.bt).toFixed(1);});}catch(e){debugErrors.push({type:'api',source:'NOAA/mag',error:e.message,time:new Date().toISOString()});}}
+async function fetchKp(){try{const r=await fetch('https://services.swpc.noaa.gov/products/noaa-estimated-planetary-k-index-1-minute.json');const d=await r.json();const kp=parseFloat(d.slice(-1)[0][1]).toFixed(1);sv('s-kp',kp,5,7);const f=document.getElementById('kp-fill');if(f){f.style.width=Math.min(100,(kp/9)*100)+'%';f.style.background=kp<4?'var(--g)':kp<7?'var(--y)':'var(--r)';}if(parseFloat(kp)>=7){log(`KP=${kp} STORM`,'warn');sendCP('kp_storm',{kp});}}catch(e){debugErrors.push({type:'api',source:'NOAA/kp',error:e.message,time:new Date().toISOString()});}}
+async function fetchXray(){try{const r=await fetch('https://services.swpc.noaa.gov/json/goes/primary/xrays-1-minute.json');const d=await r.json();const l=d.filter(x=>x.flux).slice(-1)[0];if(!l)return;const flux=parseFloat(l.flux);sv('s-xray',flux.toExponential(2),1e-5,1e-4);const cls=flux>=1e-4?'X':flux>=1e-5?'M':flux>=1e-6?'C':flux>=1e-7?'B':'A';const xc=document.getElementById('xray-class');if(xc){xc.textContent=`Flare: ${cls} (${flux.toExponential(2)} W/m²)`;xc.style.color=flux>=1e-5?'var(--r)':flux>=1e-6?'var(--y)':'#333';}}catch(e){debugErrors.push({type:'api',source:'NOAA/xray',error:e.message,time:new Date().toISOString()});}}
+async function fetchProton(){try{const r=await fetch('https://services.swpc.noaa.gov/json/goes/primary/integral-protons-1-minute.json');const d=await r.json();const l=d.filter(x=>x.energy&&x.energy.includes('10')&&x.flux).slice(-1)[0];if(!l)return;sv('s-prot',parseFloat(l.flux).toFixed(2),10,100);}catch(e){debugErrors.push({type:'api',source:'NOAA/proton',error:e.message,time:new Date().toISOString()});}}
+async function fetchAlerts(){try{const r=await fetch('https://services.swpc.noaa.gov/json/notifications.json');const d=await r.json();const box=document.getElementById('alerts-full');if(!box)return;if(!d.length){box.innerHTML='<div style="color:#222">No active alerts</div>';return;}box.innerHTML=d.slice(0,8).map(a=>`<div class="ali"><div style="color:var(--y);font-size:0.8em;">${a.product_id}</div><div>${(a.message_body||'').slice(0,200).replace(/\n/g,' ')}...</div></div>`).join('');}catch(e){}}
 
 function updateCorr(){
   const kp=parseFloat(document.getElementById('s-kp').textContent)||0;
@@ -755,40 +572,6 @@ async function checkAI(){
 
 function ai(cmd){document.getElementById('ai-input').value=cmd;sendAI();}
 
-async function correlateAI() {
-  if(!aiOnline) { aiPrint('AI OFFLINE', 's'); return; }
-  aiPrint('Running structured correlation analysis...', 's');
-  
-  // Gather Data
-  const data = `KP:${document.getElementById('s-kp').textContent} Wind:${document.getElementById('s-wspd').textContent}km/s Bz:${document.getElementById('s-bz').textContent}nT Proton:${document.getElementById('s-prot').textContent}pfu M6.3+(72hr):${archive.length}\n${archive.slice(-3).map(q=>`M${q.mag} ${q.place} d${q.depth}km`).join(', ')}`;
-  
-  try {
-    const r = await fetch(`${AI_URL}/correlate`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ data: data })
-    });
-    const res = await r.json();
-    
-    // update UI
-    aiPrint(`RISK ASSESSMENT: ${res.risk_level}`, 'a');
-    aiPrint(`Score: ${res.correlation_score}/100`, 'a');
-    aiPrint(`Summary: ${res.summary}`, 'a');
-    aiPrint(`Rec: ${res.recommendation}`, 'a');
-    
-    // Visual update
-    const c5 = document.getElementById('c5');
-    if(c5) {
-      c5.style.width = res.correlation_score + '%';
-      c5.style.background = res.risk_level === 'CRITICAL' ? 'var(--r)' : res.risk_level === 'HIGH' ? 'var(--o)' : 'var(--g)';
-    }
-    document.getElementById('c5p').textContent = res.correlation_score + '%';
-    
-  } catch(e) {
-    aiPrint('Correlation Error: ' + e.message, 's');
-  }
-}
-
 async function sendAI(override){
   if(isThinking)return;
   const inp=document.getElementById('ai-input'),raw=(override||inp.value.trim());
@@ -798,7 +581,7 @@ async function sendAI(override){
   if(raw==='/status'){checkAI();return;}
   if(raw==='/quake'){fetchQuakes();aiPrint('Refreshing quakes...','s');return;}
   if(raw==='/solar'){fetchAllSolar();aiPrint('Refreshing solar...','s');return;}
-  if(raw==='/correlate'){ return correlateAI(); }
+  if(raw==='/correlate')return sendAI('Analyze live solar+seismic data. What correlations and risks? 3-line summary.');
   if(raw==='/quine'){quineRead();aiPrint('[QUINE] Source captured. Use /fix <desc> to patch.','s');return;}
   if(raw==='/debug'){showTab('debug');runDebug();return;}
   if(raw==='/report'){generateReport();showTab('debug');return;}
@@ -811,38 +594,19 @@ async function sendAI(override){
     return sendAI(quineCtx()+' '+desc);
   }
 
-  if(!aiOnline){aiPrint('AI OFFLINE — run ZOEPHIA','s');return;}
+  if(!aiOnline){aiPrint('AI OFFLINE — run rai_launch.sh','s');return;}
   if(!document.getElementById('pane-ai').classList.contains('active'))showTab('ai');
   aiPrint(raw,'u');
 
   const isQ=raw.toLowerCase().includes('fix')||raw.toLowerCase().includes('patch')||raw.toLowerCase().includes('quine')||quineSource;
-  const prompt=(isQ?quineCtx()+'\n'+raw:raw); // Chat endpoint handles context now
-  
+  const prompt=(isQ?quineCtx():liveCtx())+'\n'+raw;
   isThinking=true;
   const tk=aiPrint('thinking...','u');tk.className='am-k';
-  
   try{
-    const endpoint = isQ ? `${AI_URL}/completion` : `${AI_URL}/chat`; // Use legacy completion for Quine (one-shot), chat for convo
-    const body = isQ ? 
-      JSON.stringify({prompt, n_predict:2000, temperature:0.2}) : 
-      JSON.stringify({prompt: raw, session_id: 'dashboard'});
-
-    const r=await fetch(endpoint,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: body
-    });
-    
-    tk.remove();
-    const j = await r.json();
-    const full = j.content;
-    
-    const re=aiPrint('','a');
-    re.textContent = full; // streaming removed for now as red-candle chat is blocking
-    document.getElementById('ai-out').scrollTop=99999;
-    
+    const r=await fetch(`${AI_URL}/completion`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,n_predict:600,temperature:0.7,stop:['\n\n\n','###','USER:'],stream:true})});
+    tk.remove();const re=aiPrint('','a'),rd=r.body.getReader(),dc=new TextDecoder();let full='';
+    while(true){const{done,value}=await rd.read();if(done)break;for(const ln of dc.decode(value).split('\n').filter(l=>l.startsWith('data: '))){try{const j=JSON.parse(ln.slice(6));if(j.content){full+=j.content;re.textContent=full;document.getElementById('ai-out').scrollTop=99999;}if(j.stop)break;}catch(e){}}}
     log(`AI: ${full.length} chars`,'ok');
-    
     if(full.includes('// RAiPATCH:')||full.includes('```')){
       lastPatch=full;
       document.getElementById('patch-area').textContent=full;
@@ -1153,14 +917,15 @@ initClocks();setInterval(tickClocks,1000);
 log('RAiDOS ALL-IN-ONE v4.1 BOOT','info');
 log('#RAICANDISH #RYCANDISH #RYANCANDISH','ok');
 
-fetchQuakes();fetchAllSolar();checkAI();refreshImages();refreshIndex();
+fetchQuakes();fetchAllSolar();checkAI();refreshImages();
 
 setInterval(fetchQuakes,5*60*1000);
 setInterval(fetchAllSolar,5*60*1000);
 setInterval(checkAI,30*1000);
 setInterval(refreshImages,5*60*1000);
-setInterval(refreshIndex, 30000);
 setInterval(()=>sendCP('6hr_uptime'),6*3600*1000);
 </script>
+</div>
 </body>
 </html>
+
